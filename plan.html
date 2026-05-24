@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iceland Summer 2026 — Complete Itinerary</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0d1117;--ink2:#1a1f2e;--ice:#d6eaf8;--glacier:#2e86ab;--deep:#1a3a4a;
+  --lava:#c0392b;--lava-soft:#fadbd8;--moss:#3d8b5e;--moss-soft:#d5e8d4;
+  --amber:#c97d10;--amber-soft:#fef3cd;--smoke:#6b7280;--white:#fafafa;
+  --mid:#374151;--light:#f1f5f9;--border:rgba(46,134,171,0.18);
+  --tag-waterfall:#1a6fa8;--tag-geo:#a93226;--tag-park:#2e7d32;
+  --tag-glacier:#1565c0;--tag-beach:#0d47a1;--tag-volcano:#b71c1c;
+  --tag-spring:#00695c;--tag-landmark:#c17000;--tag-canyon:#5d2f0d;
+  --tag-lagoon:#1565c0;--tag-town:#37474f;--tag-cave:#4a148c;
+  --tag-museum:#1a237e;--tag-food:#4e2c0b;--tag-shop:#1b5e20;
+  --tag-view:#0d47a1;--tag-dive:#0a2744;--tag-church:#4a148c;--tag-spa:#004d40;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--ice);font-family:'DM Mono',monospace;min-height:100vh;overflow-x:hidden}
+ 
+/* AURORA BG */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 90% 45% at 15% 8%,rgba(61,139,94,.14) 0%,transparent 55%),
+    radial-gradient(ellipse 70% 35% at 85% 6%,rgba(46,134,171,.11) 0%,transparent 50%),
+    radial-gradient(ellipse 50% 60% at 50% 100%,rgba(26,26,46,.8) 0%,transparent 60%);
+  animation:aurora 15s ease-in-out infinite alternate;
+}
+@keyframes aurora{0%{opacity:.7;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.04)}100%{opacity:.75;transform:scaleX(.98)}}
+ 
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 20px 80px}
+ 
+/* ── HERO ── */
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--border)}
+.hero-eyebrow{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--glacier);opacity:.7;margin-bottom:14px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,7vw,4.4rem);font-weight:700;line-height:1.02;color:var(--white);margin-bottom:8px}
+.hero h1 em{font-style:italic;color:var(--glacier)}
+.hero-meta{font-size:11px;color:var(--smoke);letter-spacing:.1em;margin-top:16px;display:flex;gap:24px;flex-wrap:wrap}
+.hero-meta span{color:var(--glacier);opacity:.8}
+ 
+/* Stats strip */
+.stats{display:flex;gap:0;margin-top:32px;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.stat{flex:1;padding:16px 20px;border-right:1px solid var(--border);text-align:center}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--glacier);display:block}
+.stat-l{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);display:block;margin-top:2px}
+ 
+/* ── LEGEND ── */
+.legend{margin:36px 0;padding:24px 28px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:4px}
+.legend h3{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--glacier);margin-bottom:14px;opacity:.7}
+.legend-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.legend-row:last-child{margin-bottom:0}
+.legend-title{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--smoke);width:100%;margin-bottom:6px}
+ 
+/* ── DAY NAV ── */
+.day-nav{display:flex;gap:6px;flex-wrap:wrap;margin:32px 0 20px;position:sticky;top:0;z-index:50;background:rgba(13,17,23,.92);backdrop-filter:blur(12px);padding:12px 0;border-bottom:1px solid var(--border)}
+.day-btn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border:1px solid rgba(46,134,171,.3);background:transparent;color:rgba(214,234,248,.6);cursor:pointer;border-radius:2px;transition:all .2s;text-decoration:none}
+.day-btn:hover,.day-btn.active{background:var(--glacier);border-color:var(--glacier);color:var(--ink)}
+ 
+/* ── DAY SECTION ── */
+.day-section{margin-top:48px}
+.day-header{padding:20px 28px;background:linear-gradient(135deg,var(--ink2) 0%,rgba(46,134,171,.12) 100%);border:1px solid var(--border);border-radius:4px 4px 0 0;display:flex;align-items:center;gap:20px}
+.day-num-big{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--glacier);opacity:.35;line-height:1;min-width:60px}
+.day-info-block{flex:1}
+.day-label-sm{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--smoke);margin-bottom:4px}
+.day-title-lg{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--white);font-style:italic}
+.day-theme{font-size:11px;color:var(--smoke);margin-top:4px;line-height:1.5}
+.day-maps-btn{display:inline-flex;align-items:center;gap:8px;background:var(--glacier);color:var(--ink);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:9px 18px;border-radius:2px;transition:background .2s,transform .15s;white-space:nowrap;flex-shrink:0}
+.day-maps-btn:hover{background:var(--white);transform:translateY(-1px)}
+.day-maps-btn2{background:rgba(46,134,171,.25);color:var(--ice);margin-left:8px}
+.day-maps-btn2:hover{background:rgba(46,134,171,.5);color:var(--white)}
+ 
+/* ── STOPS LIST ── */
+.stops-list{border:1px solid var(--border);border-top:none;border-radius:0 0 4px 4px;overflow:hidden}
+ 
+/* ── STOP CARD ── */
+.stop{border-bottom:1px solid rgba(46,134,171,.1);overflow:hidden}
+.stop:last-child{border-bottom:none}
+.stop-header{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none;transition:background .2s;position:relative}
+.stop-header:hover{background:rgba(255,255,255,.025)}
+.stop-num{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--glacier);opacity:.3;min-width:36px;line-height:1;flex-shrink:0}
+.stop-main{flex:1;min-width:0}
+.stop-name{font-size:13px;font-weight:500;color:var(--white);margin-bottom:6px;line-height:1.3}
+.stop-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tag{display:inline-block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:2px 7px;border-radius:2px;color:#fff}
+.tag-Waterfall{background:var(--tag-waterfall)}
+.tag-Geothermal{background:var(--tag-geo)}
+.tag-NationalPark{background:var(--tag-park)}
+.tag-Glacier{background:var(--tag-glacier)}
+.tag-Beach{background:var(--tag-beach)}
+.tag-Volcano{background:var(--tag-volcano)}
+.tag-HotSpring{background:var(--tag-spring)}
+.tag-Landmark{background:var(--tag-landmark)}
+.tag-Canyon{background:var(--tag-canyon)}
+.tag-Lagoon{background:var(--tag-lagoon)}
+.tag-Town{background:var(--tag-town)}
+.tag-Cave{background:var(--tag-cave)}
+.tag-Museum{background:var(--tag-museum)}
+.tag-FoodDrink{background:var(--tag-food)}
+.tag-Shopping{background:var(--tag-shop)}
+.tag-Viewpoint{background:var(--tag-view)}
+.tag-Diving{background:var(--tag-dive)}
+.tag-Church{background:var(--tag-church)}
+.tag-Spa{background:var(--tag-spa)}
+.tag-FuelStop{background:#7b3f00}
+.tag-Grocery{background:#1a4731}
+.tag-Restaurant{background:#3d1a00}
+.tag-Pharmacy{background:#1a3a5c}
+.tag-FreeSpring{background:#005f5f}
+.stop.logistics .stop-header{border-left:3px solid #f59e0b}
+.stop.logistics .stop-num{color:#f59e0b;opacity:.7}
+.fuel-alert{display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);border-radius:3px;padding:3px 10px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#f59e0b;margin-bottom:8px;width:fit-content}
+.fuel-critical .stop-header{border-left:3px solid #ef4444!important}
+.fuel-critical .fuel-alert{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5);color:#ef4444}
+/* Crowd meter */
+.crowd-meter{display:flex;align-items:center;gap:7px;margin-top:6px}
+.crowd-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--smoke)}
+.crowd-dots{display:flex;gap:3px}
+.crowd-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.12)}
+.crowd-dot.on-1{background:#22c55e}
+.crowd-dot.on-2{background:#84cc16}
+.crowd-dot.on-3{background:#eab308}
+.crowd-dot.on-4{background:#f97316}
+.crowd-dot.on-5{background:#ef4444}
+.crowd-text{font-size:9px;color:var(--smoke);font-style:italic}.time-pill{font-size:9px;color:var(--smoke);letter-spacing:.06em;display:flex;align-items:center;gap:4px;margin-left:4px}
+ 
+/* Priority badge */
+.priority{flex-shrink:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pri-badge{font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;padding:3px 8px;border-radius:2px;white-space:nowrap}
+.pri-MUST{background:var(--lava-soft);color:#7b1c1c}
+.pri-REC{background:var(--amber-soft);color:#7c4400}
+.pri-SKIP{background:var(--moss-soft);color:#1b4d2e}
+.maps-icon-btn{font-size:9px;color:var(--glacier);opacity:.5;transition:opacity .2s;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:3px}
+.maps-icon-btn:hover{opacity:1}
+.chevron{font-size:14px;color:var(--glacier);opacity:.35;transition:transform .25s,opacity .25s;flex-shrink:0;margin-left:8px}
+.stop.open .chevron{transform:rotate(180deg);opacity:.7}
+ 
+/* Stop body */
+.stop-body{display:none;padding:0 20px 20px 20px}
+.stop.open .stop-body{display:block;animation:fadeSlide .2s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+ 
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+@media(max-width:600px){.info-grid{grid-template-columns:1fr}}
+ 
+.info-block{padding:14px 16px;border-radius:3px;line-height:1.65}
+.info-block.what{background:rgba(46,134,171,.07);border-left:3px solid var(--glacier)}
+.info-block.fact{background:rgba(46,134,171,.04);border-left:3px solid rgba(46,134,171,.3)}
+.info-block.worth{background:rgba(61,139,94,.07);border-left:3px solid var(--moss)}
+.info-block.full{grid-column:1/-1}
+.info-label{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--smoke);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.info-text{font-size:11.5px;color:rgba(214,234,248,.82);line-height:1.7}
+ 
+.stop-actions{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.maps-btn{display:inline-flex;align-items:center;gap:7px;background:var(--glacier);color:var(--ink);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:8px 16px;border-radius:2px;transition:background .2s,transform .15s}
+.maps-btn:hover{background:var(--white);transform:translateY(-1px)}
+.pri-full{font-size:10px;padding:5px 12px;border-radius:2px;display:inline-flex;align-items:center;gap:6px}
+ 
+/* Filter bar */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 8px;align-items:center}
+.filter-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--smoke);margin-right:4px}
+.filter-btn{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border:1px solid rgba(46,134,171,.25);background:transparent;color:rgba(214,234,248,.5);cursor:pointer;border-radius:2px;transition:all .2s}
+.filter-btn:hover{border-color:rgba(46,134,171,.6);color:var(--ice)}
+.filter-btn.active{background:var(--lava);border-color:var(--lava);color:#fff}
+.filter-btn.active-rec{background:var(--amber);border-color:var(--amber);color:#fff}
+.filter-btn.active-all{background:rgba(46,134,171,.3);border-color:var(--glacier);color:var(--ice)}
+ 
+/* Hide filtered */
+.stop.hidden{display:none}
+ 
+footer{margin-top:60px;padding-top:28px;border-top:1px solid var(--border);text-align:center;font-size:10px;color:var(--smoke);letter-spacing:.08em}
+
+/* Print Styles */
+@media print {
+  body { background: #fff; color: #000; }
+  body::before { display: none; }
+  .hero h1, .hero-eyebrow, .day-title-lg, .stop-name { color: #000; }
+  .day-header { background: #f1f5f9; border-bottom: 2px solid #ccc; }
+  .stop-body { display: block !important; padding: 10px 0; }
+  .filter-bar, .day-nav, .maps-icon-btn, .maps-btn, .chevron, .day-maps-btn { display: none !important; }
+  .info-text { color: #333; }
+  .stop-header { pointer-events: none; padding-bottom: 4px; }
+  .stop { border-bottom: 1px dashed #ccc; page-break-inside: avoid; margin-bottom: 15px; }
+  .wrap { padding: 0; }
+  .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .hero { page-break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ 
+<header class="hero">
+  <p class="hero-eyebrow">Road Trip · Summer 2026</p>
+  <h1>Iceland<br><em>Complete Itinerary</em></h1>
+  <div class="hero-meta">
+    <span>9 Days</span> Ring Road &amp; Beyond &nbsp;·&nbsp;
+    <span>93 Stops</span> researched &amp; rated &nbsp;·&nbsp;
+    <span>Every stop</span> linked to Google Maps
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-n">9</span><span class="stat-l">Days</span></div>
+    <div class="stat"><span class="stat-n">93</span><span class="stat-l">Stops</span></div>
+    <div class="stat"><span class="stat-n">~1,400</span><span class="stat-l">km driven</span></div>
+    <div class="stat"><span class="stat-n">10+</span><span class="stat-l">Waterfalls</span></div>
+    <div class="stat"><span class="stat-n">5+</span><span class="stat-l">Hot Springs</span></div>
+  </div>
+</header>
+ 
+<!-- LEGEND -->
+<div class="legend">
+  <h3>Legend</h3>
+  <div class="legend-row">
+    <span class="legend-title">Priority</span>
+    <span class="tag" style="background:#c0392b;font-size:9px;padding:3px 9px">🔴 Must See</span>
+    <span class="tag" style="background:#c97d10;font-size:9px;padding:3px 9px">🟡 Recommended</span>
+    <span class="tag" style="background:#3d8b5e;font-size:9px;padding:3px 9px">🟢 Skip if Tired</span>
+  </div>
+  <div class="legend-row">
+    <span class="legend-title">Categories</span>
+    <span class="tag tag-Waterfall">Waterfall</span>
+    <span class="tag tag-Geothermal">Geothermal</span>
+    <span class="tag tag-NationalPark">National Park</span>
+    <span class="tag tag-Glacier">Glacier</span>
+    <span class="tag tag-Beach">Beach</span>
+    <span class="tag tag-Volcano">Volcano</span>
+    <span class="tag tag-HotSpring">Hot Spring</span>
+    <span class="tag tag-Cave">Cave</span>
+    <span class="tag tag-Canyon">Canyon</span>
+    <span class="tag tag-Lagoon">Lagoon</span>
+    <span class="tag tag-Landmark">Landmark</span>
+    <span class="tag tag-Church">Church</span>
+    <span class="tag tag-Museum">Museum</span>
+    <span class="tag tag-FoodDrink">Food &amp; Drink</span>
+    <span class="tag tag-Shopping">Shopping</span>
+    <span class="tag tag-Viewpoint">Viewpoint</span>
+    <span class="tag tag-Diving">Diving</span>
+    <span class="tag tag-Spa">Spa</span>
+    <span class="tag tag-Town">Town</span>
+  </div>
+  <div class="legend-row">
+    <span class="legend-title">Logistics (never skip)</span>
+    <span class="tag tag-FuelStop">⛽ Fuel Stop</span>
+    <span class="tag tag-Grocery">🛒 Grocery</span>
+    <span class="tag tag-Restaurant">🍽 Restaurant</span>
+    <span class="tag tag-Pharmacy">💊 Pharmacy</span>
+    <span class="tag tag-FreeSpring">♨️ Free Hot Spring</span>
+  </div>
+  <div class="legend-row">
+    <span class="legend-title">Crowd density (summer peak estimate)</span>
+    <span style="font-size:10px;color:var(--smoke);display:flex;align-items:center;gap:6px">
+      <span style="display:flex;gap:2px"><span style="width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block"></span></span> Very quiet &nbsp;·&nbsp;
+      <span style="display:flex;gap:2px"><span style="width:8px;height:8px;border-radius:50%;background:#84cc16;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#84cc16;display:inline-block"></span></span> Light &nbsp;·&nbsp;
+      <span style="display:flex;gap:2px"><span style="width:8px;height:8px;border-radius:50%;background:#eab308;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#eab308;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#eab308;display:inline-block"></span></span> Moderate &nbsp;·&nbsp;
+      <span style="display:flex;gap:2px"><span style="width:8px;height:8px;border-radius:50%;background:#f97316;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#f97316;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#f97316;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#f97316;display:inline-block"></span></span> Busy &nbsp;·&nbsp;
+      <span style="display:flex;gap:2px"><span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block"></span><span style="width:8px;height:8px;border-radius:50%;background:#ef4444;display:inline-block"></span></span> Very crowded
+    </span>
+ 
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active-all" onclick="filterStops('all',this)">All Stops</button>
+  <button class="filter-btn" onclick="filterStops('MUST',this)">🔴 Must See Only</button>
+  <button class="filter-btn" onclick="filterStops('MUSTREC',this)">🟡 Must + Rec</button>
+  <button class="filter-btn" onclick="filterStops('SKIP',this)">🟢 Skippable</button>
+  <button class="filter-btn" onclick="filterStops('LOGISTICS',this)">⛽ Fuel &amp; Food Only</button>
+  <button class="filter-btn" onclick="filterStops('SPRING',this)">♨️ Free Hot Springs</button>
+</div>
+ 
+<!-- DAY NAV -->
+<nav class="day-nav" id="dayNav">
+  <a class="day-btn active" href="#day1">Day 1</a>
+  <a class="day-btn" href="#day2">Day 2</a>
+  <a class="day-btn" href="#day3">Day 3</a>
+  <a class="day-btn" href="#day4">Day 4</a>
+  <a class="day-btn" href="#day5">Day 5</a>
+  <a class="day-btn" href="#day6">Day 6</a>
+  <a class="day-btn" href="#day7">Day 7</a>
+  <a class="day-btn" href="#day8">Day 8</a>
+  <a class="day-btn" href="#day9">Day 9</a>
+</nav>
+ 
+<div id="itinerary"></div>
+ 
+<footer>Iceland Summer 2026 &nbsp;·&nbsp; All coordinates verified from original Google Maps export &nbsp;·&nbsp; Links open Google Maps driving directions</footer>
+ 
+</div><!-- /wrap -->
+ 
+<script>
+const DAYS = [
+  {
+    day:1, title:"Arrival & Þingvellir",
+    theme:"Land between continents — first steps on Icelandic soil.",
+    mapsUrl:"https://www.google.com/maps/dir/?api=1&origin=63.994858,-22.623944&destination=64.280039,-21.085741&waypoints=64.073506,-21.911972|64.256283,-21.116141|64.257349,-21.121226|64.277877,-21.100913|64.282173,-21.076449&travelmode=driving",
+    stops:[
+      {
+        name:"Keflavík International Airport",
+        tags:["Landmark"],
+        priority:"MUST",
+        time:"30–60 min",
+        lat:63.994858,lng:-22.623944,
+        what:"Pick up your rental car and grab a SIM card at the airport kiosks. Krónan supermarket inside arrivals is great for cheap snacks. Costco is nearby and far cheaper for groceries than anywhere on the road.",
+        fact:"Built on a lava plain so flat the runway required almost no grading. The airport handles over 10 million passengers a year — nearly 3× the entire population of Iceland.",
+        worth:"Mandatory start. Stock up here or at Costco before leaving — grocery prices spike dramatically once you leave Reykjavík."
+      ,
+        crowd:3
+      },
+      {
+        name:"Costco Wholesale Iceland",
+        tags:["Shopping"],
+        priority:"MUST",
+        time:"45–60 min",
+        lat:64.073506,lng:-21.911972,
+        what:"Buy all road-trip supplies: snacks, water, fuel (cheapest in Iceland), sunscreen, and layers. Last chance for American-scale value. The hot dog stand outside is legendary.",
+        fact:"Iceland's single Costco is the country's most visited retail store per capita. The hot dog stand rivals the famous Reykjavík stand — and costs less.",
+        worth:"Absolutely do this. Savings at Costco vs. Ring Road prices easily justify the stop."
+      ,
+        crowd:3
+      },
+      {
+        name:"⛽ Costco Gas Station — FUEL UP HERE",
+        tags:["Fuel Stop"],
+        priority:"MUST",
+        time:"10 min",
+        lat:64.073506,lng:-21.911972,
+        logistics:true,
+        fuelAlert:"⛽ Cheapest fuel in Iceland — fill to 100% before leaving Reykjavík area.",
+        what:"Fill up completely at Costco's pumps before leaving — this is the single cheapest fuel in Iceland by a significant margin. Card payment required. You won't find cheaper until Day 8 back in Reykjavík.",
+        fact:"Costco fuel is typically 15–25 ISK/litre cheaper than Ring Road stations. On a full tank of ~60L that's a meaningful saving, and it adds up over 9 days.",
+        worth:"Non-negotiable logistics stop. Full tank here sets you up comfortably through Days 1 and 2 without any fuel anxiety."
+      ,
+        crowd:2
+      },
+      {
+        name:"Arctic Adventures – Silfra Fissure",
+        tags:["Diving","National Park"],
+        priority:"MUST",
+        time:"2.5–3 hours",
+        lat:64.256283,lng:-21.116141,
+        what:"Snorkel between the North American and Eurasian tectonic plates in water so clear you can see 100m. Full drysuit provided — only your face touches the 2°C water. Drift the 'lazy current' through four sections ending at Silfra Lagoon. Hot chocolate and cookies at the end. Pre-booking essential.",
+        fact:"The water has been filtering through Langjökull glacier's lava fields for 30–100 years before reaching Silfra. The two plates are drifting apart at 2cm per year — you are literally touching two continents at once.",
+        worth:"One of the top-10 dive sites on Earth. Non-negotiable if adventurous. At minimum walk the trail along the fissure — it's stunning from above too."
+      ,
+        crowd:4
+      },
+      {
+        name:"Þingvallakirkja (Þingvellir Church)",
+        tags:["Church","Landmark"],
+        priority:"SKIP",
+        time:"10–15 min",
+        lat:64.257349,lng:-21.121226,
+        what:"A tiny white turf-roofed church perched above Lake Þingvallavatn. Quick photo stop en route to the main park. The churchyard holds Iceland's two most celebrated poets.",
+        fact:"Iceland's presidents are buried here when they die in office. The site has been a place of worship since the 11th century.",
+        worth:"10-minute stop if passing — skip if short on time, the main park is better spent."
+      ,
+        crowd:3
+      },
+      {
+        name:"Þingvellir Aurora Viewpoint",
+        tags:["Viewpoint","National Park"],
+        priority:"REC",
+        time:"20–30 min",
+        lat:64.277877,lng:-21.100913,
+        what:"Elevated vantage point over the entire Þingvellir rift valley. On clear evenings (midnight sun in summer) the view over the lake and fault scarps is extraordinary. Stand above the continental rift and feel the geological scale.",
+        fact:"The visible rift valley walls are the actual edges of two tectonic plates. The graben (sunken valley floor) drops 40 meters below the surrounding landscape.",
+        worth:"Highly recommended — being above the rift helps you understand the geology you experienced at Silfra."
+      ,
+        crowd:2
+      },
+      {
+        name:"Thingvellir National Park",
+        tags:["National Park","Landmark"],
+        priority:"MUST",
+        time:"1–2 hours",
+        lat:64.282173,lng:-21.076449,
+        what:"Walk the Almannagjá Gorge — the fault scarp of the North American plate — to Lögberg (Law Rock), where Iceland's Alþingi parliament first met in 930 AD. The world's oldest parliament started here in the open air. Visitor center has excellent free exhibits.",
+        fact:"Iceland's Alþingi predates the English Parliament by 264 years. UNESCO designated this a World Heritage Site for both its geology AND its role in the history of democracy.",
+        worth:"Non-negotiable UNESCO site. Budget 1–2 hours to walk the gorge and reach Law Rock. Don't rush."
+      ,
+        crowd:4
+      },
+      {
+        name:"Þingvellir – Nyrðri Leirar (STAY)",
+        tags:["Landmark"],
+        priority:"MUST",
+        time:"Overnight",
+        lat:64.280039,lng:-21.085741,
+        what:"Your Day 1 accommodation inside the national park itself. Fall asleep above two tectonic plates. Step outside after midnight — even in summer the sky darkens and the silence is absolute.",
+        fact:"Staying inside a UNESCO World Heritage Site — and sleeping between two continental plates — is one of the coolest things possible on this trip.",
+        worth:"You're already there — enjoy every minute."
+      ,
+        crowd:2
+      }
+    ]
+  },
+  {
+    day:2, title:"The Golden Circle",
+    theme:"Geysers, Europe's most powerful waterfall, volcanic craters, and hot springs.",
+    mapsUrl:"https://www.google.com/maps/dir/?api=1&origin=64.246956,-21.025324&destination=63.933056,-20.988809&waypoints=64.214706,-20.730172|64.264303,-20.515747|64.312709,-20.300721|64.326181,-20.124432|64.226028,-20.338793|64.177503,-20.444886|64.137398,-20.309698|64.041933,-20.886655&travelmode=driving",
+    mapsUrl2:"https://www.google.com/maps/dir/?api=1&origin=63.994735,-20.981786&destination=63.933056,-20.988809&waypoints=64.048485,-21.222507|64.037316,-21.400651|64.020662,-21.398712&travelmode=driving",
+    stops:[
+      {name:"Hrafnagjá Observation Deck",tags:["Viewpoint","National Park"],priority:"SKIP",time:"15–20 min",lat:64.246956,lng:-21.025324,what:"A raised viewpoint over the Hrafnagjá fissure and the broader Þingvellir rift. Good morning light from this direction. Short walk from parking.",fact:"Hrafnagjá ('Raven's Gorge') is a parallel rift running alongside the main Almannagjá — the same tectonic forces at work, just less visited.",worth:"Easy bonus stop if leaving Þingvellir early. Skip if running behind.",
+        crowd:1
+      },
+      {name:"Laugarvatn Fontana",tags:["Geothermal","Spa"],priority:"SKIP",time:"1.5–2 hours",lat:64.214706,lng:-20.730172,what:"Modern geothermal spa on the shore of Lake Laugarvatn. Three steam rooms directly over natural steam vents, heated outdoor pools, cold lake plunge option. Also famous for 'geothermal bread' baked underground overnight.",fact:"The bread is baked in a pot buried in the geothermal hot ground — a tradition going back generations. Try it with Icelandic butter.",worth:"Excellent if you want boutique bathing before the main Golden Circle. Skip if Day 2 schedule is already packed.",
+        crowd:3
+      },
+      {name:"Brúarfoss",tags:["Waterfall"],priority:"REC",time:"45–60 min",lat:64.264303,lng:-20.515747,what:"Iceland's most intensely turquoise waterfall — the vivid blue-green color from glacial minerals makes photos look almost fake. 15-min walk each way from a small parking area. Far less visited than Gullfoss and far more photogenic in good light.",fact:"Called 'the Bridge Waterfall' because a natural rock bridge once spanned it. The unusual color is due to glacial rock flour suspended in the water.",worth:"A hidden gem most Golden Circle tours skip entirely. If you have 45 minutes, absolutely do it.",
+        crowd:2
+      },
+      {name:"Strokkur Geyser",tags:["Geothermal"],priority:"MUST",time:"30–45 min",lat:64.312709,lng:-20.300721,what:"Wait 5–10 minutes and Strokkur erupts reliably to 15–30m right in front of you. Watch 2–3 eruptions. Stand slightly upwind. The whole Geysir geothermal area has bubbling mud pots, steaming vents, and the dormant Great Geysir (which gave the word 'geyser' to all languages).",fact:"The word 'geyser' comes from the Old Norse 'geysa' (to gush). The Great Geysir gave us the word but rarely erupts — Strokkur is the reliable performer.",worth:"One of the most reliable and dramatic geysers on Earth. 45 minutes is perfect — there's a café and toilets. Don't spend more than an hour.",
+        crowd:5
+      },
+      {name:"Langjökull (OPT)",tags:["Glacier"],priority:"SKIP",time:"3–4 hours if doing tour",lat:64.656187,lng:-20.153148,what:"Optional glacier excursion to Iceland's second-largest ice cap. Snowmobile tours and a man-made ice tunnel run from here. Only worth it if pre-booked and you have a full afternoon free.",fact:"Langjökull is 953 km² and up to 580m thick. The ice inside the man-made tunnel is up to 500 years old.",worth:"Skip unless pre-booked. Day 2 is already packed — save glacier time for Skaftafell on Day 4.",
+        crowd:2
+      },
+      {name:"Gullfoss Waterfall Lookout",tags:["Waterfall"],priority:"MUST",time:"45–60 min",lat:64.326181,lng:-20.124432,what:"The Hvítá River plunges in two stages into a 70m deep canyon — the second drop is hidden until you're right at the edge. Walk the lower path for mist and spray. On sunny days you'll see multiple rainbows. The upper viewpoint gives full panoramic context.",fact:"In the 1920s a British company wanted to dam Gullfoss for hydroelectric power. Farmer's daughter Sigríður Tómasdóttir walked barefoot to Reykjavík to protest and threatened to throw herself into the falls. The plan was dropped. She has a plaque here.",worth:"One of Iceland's top 3 natural attractions. Non-negotiable. Visit both upper and lower viewpoints — the lower path is best.",
+        crowd:5
+      },
+      {name:"Faxi Waterfall Parking",tags:["Waterfall"],priority:"SKIP",time:"20–30 min",lat:64.226028,lng:-20.338793,what:"A wide, low curtain waterfall on the Tungufljót river. Far less dramatic than Gullfoss, but there's a natural salmon ladder visible in summer (July–August) where Atlantic salmon leap upstream.",fact:"The salmon ladder allows fish to bypass the falls during their spawning migration — watch carefully and you'll see them launch out of the water.",worth:"Nice if you're a wildlife fan (salmon July–Aug). Otherwise skip — Day 2 has better waterfalls.",
+        crowd:1
+      },
+      {name:"Friðheimar",tags:["Food & Drink"],priority:"REC",time:"1–1.5 hours (lunch)",lat:64.177503,lng:-20.444886,what:"A working greenhouse tomato farm that serves lunch inside the greenhouses year-round. Everything on the menu is tomato-based: soup, pasta, pizza, cocktails, dessert. Reservations recommended. Produces 15% of Iceland's entire tomato supply.",fact:"Geothermally heated greenhouses allow year-round growing. The CO₂ used to boost plant growth is pumped in from nearby geothermal sources — zero waste.",worth:"Unique 'eat where it's grown' experience. Book ahead. If full, Secret Lagoon café is a solid backup.",
+        crowd:3
+      },
+      {name:"Secret Lagoon",tags:["Hot Spring","Geothermal"],priority:"REC",time:"1–1.5 hours",lat:64.137398,lng:-20.309698,what:"Iceland's oldest swimming pool (1891), fed by natural geothermal springs at 38–40°C. A small geyser erupts nearby every few minutes. Far less commercial than Blue Lagoon — bring your own towel. Boardwalks pass bubbling hot springs.",fact:"Gamla Laugin ('Old Pool') was the first swimming pool in Iceland, predating the Blue Lagoon by 90 years. Abandoned for decades before being restored in 2014.",worth:"If you pick one hot spring for Day 2, this is it. Authentic, less crowded, genuinely relaxing.",
+        crowd:3
+      },
+      {name:"Hrunalaug Hot Spring",tags:["Hot Spring"],priority:"SKIP",time:"30–45 min",lat:64.132766,lng:-20.255125,what:"A small, informal natural hot pot in a hillside — feels like finding a secret. Fits only 6–8 people. No facilities except a basic changing area. Temperature around 38–42°C.",fact:"Previously a true locals-only secret until it went viral on Instagram around 2019. Still remarkably uncrowded compared to commercial pools.",worth:"Perfect if Secret Lagoon is packed or you want something off-grid. Skip if tired — it's basic.",
+        crowd:2
+      },
+      {name:"Kerið Parking",tags:["Volcano"],priority:"REC",time:"45–60 min",lat:64.041933,lng:-20.886655,what:"A 6,500-year-old volcanic explosion crater with vivid red/orange mineral slopes dropping to a teal-green crater lake 55m below. Walk the full rim (15 min) for the best angles, then descend to the lake. Björk once performed a concert on a floating stage on this lake.",fact:"Unlike most craters, Kerið didn't erupt upward and collapse — it simply drained its magma reservoir and sank. The vivid red color is oxidized volcanic iron.",worth:"Small entrance fee (~$6) but worth every króna. One of the most photogenic stops on the entire Golden Circle.",
+        crowd:4
+      },
+      {name:"Ölfusá Overlook",tags:["Viewpoint"],priority:"SKIP",time:"10–15 min",lat:63.994735,lng:-20.981786,what:"Quick pull-over view over the Ölfusá river delta near Selfoss — Iceland's largest river by volume sweeps wide here before reaching the sea.",fact:"The Ölfusá carries more water than any other river in Iceland, draining much of the southern highland interior.",worth:"Skip unless you love river geography.",
+        crowd:1
+      },
+      {name:"Reykjadalur Thermal Bathing Pools (OPT)",tags:["Hot Spring","Geothermal"],priority:"SKIP",time:"2.5–3 hours",lat:64.048485,lng:-21.222507,what:"Hike 45 min up a geothermal valley to a hot river where you can bathe naturally in the warm water. Truly wild bathing with no facilities.",fact:"'Steam Valley' gets progressively hotter as you ascend, with fumaroles, mud pots, and hot springs lining the trail.",worth:"Skip on Day 2 unless you have endless energy — 45 min hike each way and Day 2 is already full. Consider on a rest day.",
+        crowd:3
+      },
+      {name:"The Geothermal Exhibition / Hveradalir",tags:["Museum","Geothermal"],priority:"SKIP",time:"45–60 min",lat:64.037316,lng:-21.400651,what:"Iceland's best geothermal energy museum with live earthquake monitoring screens and an immersive lava tunnel simulation. Next door, the Hveradalir geothermal park has steaming hot springs to walk among.",fact:"Hveragerði sits directly on an active geothermal area — the town has had buildings damaged by hot spring eruptions and mini-earthquakes.",worth:"Skip on a full Day 2. Consider pairing as a stop when driving back to Reykjavík on Day 9.",
+        crowd:2
+      },
+      {name:"Gesthús Selfoss (STAY)",tags:["Town"],priority:"MUST",time:"Overnight",lat:63.933056,lng:-20.988809,what:"Your Day 2 base. Selfoss has good restaurants and a Krónan supermarket for restocking. Dinner: Kaffi Krús or local grill spots.",fact:"Selfoss is built around Iceland's first suspension bridge, constructed in 1891 — the town grew up around the river crossing.",worth:"Rest well — Day 3 is one of the longest and most spectacular driving days of the trip.",
+        crowd:2
+      },
+      {
+        name:"💊 Apótek Suðurlands — Pharmacy, Selfoss",
+        tags:["Pharmacy"],
+        priority:"MUST",
+        time:"10–20 min if needed",
+        lat:63.9328,lng:-20.9901,
+        logistics:true,
+        crowd:1,
+        fuelAlert:"💊 Last pharmacy before Vík — 280km gap ahead.",
+        what:"Apótek Suðurlands, Austurvegur 24–26, Selfoss. Hours: Mon–Fri 9:00–18:30, Sat 10:00–14:00. Closed Sundays. Stock up on any medications here. No pharmacy in Vík, Kirkjubæjarklaustur, or anywhere between here and Höfn. Emergency medical care: Health Centre in Selfoss (Árvegur). Also available: Lyfja pharmacy on Austurvegur 44.",
+        fact:"Icelandic brand names differ from American ones: Paracetamol = paracetamól, Ibuprofen = ibúprófen. Asking for Tylenol or Advil will get you a blank stare — always use active ingredient names.",
+        worth:"Only if you need it — but this is the last full-service pharmacy for ~2 days of driving. Worth a 5-minute stop to check supplies."
+      },
+      {
+        name:"⛽ N1 Selfoss + 🛒 Krónan Selfoss — FUEL & RESTOCK",
+        tags:["Fuel Stop","Grocery"],
+        priority:"MUST",
+        time:"30–45 min",
+        lat:63.933056,lng:-20.988809,
+        logistics:true,
+        fuelAlert:"⛽ Fill up in Selfoss tonight or first thing tomorrow. Next reliable cheap fuel: Hvolsvöllur (Day 3), then Vík.",
+        what:"N1 Selfoss (Austurvegur 48) is open Mon–Sat 07:00–23:30, Sun 09:00–23:30. Krónan supermarket is nearby — stock up on food for Day 3 picnic lunch since there are no affordable grocery stores between Selfoss and Vík. Buy: bread, skyr, fruit, water, snacks.",
+        fact:"Selfoss is the last major town with competitive grocery prices before the south coast. Vík has a tiny Kjarval store with very limited selection and high prices.",
+        worth:"Critical logistics stop. Stock up on picnic food here for Day 3 — you'll be driving and hiking all day with no affordable restaurant stops until Vík for dinner."
+      ,
+        crowd:2
+      }
+    ]
+  },
+  {
+    day:3, title:"South Coast & Vík",
+    theme:"Waterfalls, black sand beaches, basalt columns, and volcanic drama.",
+    mapsUrl:"https://www.google.com/maps/dir/?api=1&origin=63.924614,-20.672193&destination=63.527953,-19.512679&waypoints=63.753122,-20.236407|63.750126,-20.233044|63.615600,-19.988611|63.532021,-19.511283|63.405740,-19.071619|63.414256,-19.010413|63.420502,-19.002880|63.549698,-18.827067&travelmode=driving",
+    mapsUrl2:"https://www.google.com/maps/dir/?api=1&origin=63.423099,-18.949279&destination=64.027528,-16.975308&waypoints=64.019934,-16.980513&travelmode=driving",
+    stops:[
+      {name:"Urriðafoss",tags:["Waterfall"],priority:"SKIP",time:"20–30 min",lat:63.924614,lng:-20.672193,what:"Iceland's most voluminous waterfall by water flow — carries more water than any other fall in the country, though only about 5m tall. Wide, powerful, often overlooked.",fact:"Despite being Iceland's biggest waterfall by volume, it rarely appears in tourist brochures — most visitors drive past without stopping.",worth:"Quick stop for waterfall completists. Skip if pressed for time on this big day.",
+        crowd:1
+      },
+      {name:"LAVA Centre",tags:["Museum","Volcano"],priority:"REC",time:"1–1.5 hours",lat:63.753122,lng:-20.236407,what:"Iceland's best volcano and earthquake museum, with real-time seismic monitoring, a walk-through lava tunnel simulation, and immersive exhibits on Eyjafjallajökull's 2010 eruption. Right at the base of Hekla, one of Iceland's most active volcanoes.",fact:"Hekla (visible from the parking lot) has erupted 23 times since Iceland was settled. The last eruption was 2000 — geologists say another is significantly overdue.",worth:"Highly recommended before the south coast — it contextualizes everything you're about to see. Great if traveling with kids.",
+        crowd:3
+      },
+      {name:"Krónan Hvolsvöllur",tags:["Shopping"],priority:"REC",time:"15–20 min",lat:63.750126,lng:-20.233044,what:"Last affordable supermarket before prices jump in Vík. Stock up on picnic supplies, water, snacks. Gas station here is also reliably cheap.",fact:"Hvolsvöllur is the gateway to the Þórsmörk highland nature reserve — the dramatic F-road into the highlands starts just north of town.",worth:"Practical stop — fuel and food here rather than at tourist-price Vík.",
+        crowd:2
+      },
+      {
+        name:"⛽ N1 Hvolsvöllur — FUEL CHECKPOINT",
+        tags:["Fuel Stop"],
+        priority:"MUST",
+        time:"10 min",
+        lat:63.750126,lng:-20.233044,
+        logistics:true,
+        critical:true,
+        fuelAlert:"⚠️ CRITICAL: Fill up here. Next reliable station is Vík (73km), then Kirkjubæjarklaustur (76km further). Don't skip.",
+        what:"N1 station in Hvolsvöllur, right by the Krónan. Fill up before continuing east. This is 73km before Vík — if you skipped Selfoss, this is mandatory. Card required at self-service pumps. The gap between Vík and Kirkjubæjarklaustur (76km) and then to Höfn (205km) is one of Iceland's longest fuel deserts.",
+        fact:"The Vík–Höfn stretch has no major towns — fuel at every opportunity. Kirkjubæjarklaustur has a single N1 station between Vík and Höfn. Miss it and you're stranded.",
+        worth:"⚠️ Do not skip. If tank is below half, fill here. Period."
+      ,
+        crowd:2
+      },
+      {name:"Seljalandsfoss",tags:["Waterfall"],priority:"MUST",time:"45–60 min",lat:63.615600,lng:-19.988611,what:"The only major waterfall in Iceland you can walk completely behind. A slippery path leads around and behind the curtain — you'll get mist-soaked but the view looking out through the falls is iconic. Bring a waterproof layer. 500m north: hidden Gljúfrabúi waterfall tucked inside a gorge — wade knee-deep to enter the cave and find a 40m fall in a cathedral of rock.",fact:"The water falls over the edge of a former sea cliff — 8,000 years ago this was the ocean shore. The whole South Coast landscape was shaped by retreating seas and advancing glaciers.",worth:"Absolutely non-negotiable. Walk behind it even in bad weather. Find Gljúfrabúi nearby — it's less crowded and extraordinary.",
+        crowd:5
+      },
+      {name:"Skógafoss",tags:["Waterfall"],priority:"MUST",time:"45–60 min",lat:63.532021,lng:-19.511283,what:"A massive 25m wide, 60m tall straight-drop waterfall with a rainbow almost permanently in the mist on sunny days. Climb the 527 steps to the top for views over the south coast and the start of the Fimmvörðuháls trail. The Skógasafn folk museum at the base is excellent.",fact:"Viking legend says the first settler buried a chest of gold in the cave behind the falls. A chest handle was reportedly found in the 19th century — the chest was never recovered.",worth:"One of Iceland's most photogenic waterfalls. Climb to the top — the view is worth every step.",
+        crowd:5
+      },
+      {
+        name:"♨️ Seljavallalaug — FREE Hot Spring (hidden valley)",
+        tags:["Free Hot Spring","Hot Spring"],
+        priority:"REC",
+        time:"1–1.5 hours (20-min walk each way)",
+        lat:63.6178,lng:-19.9697,
+        freespring:true,
+        crowd:2,
+        fuelAlert:"♨️ Free — no entry fee. 20-min flat walk from parking.",
+        what:"Iceland's oldest swimming pool (1923), hidden in a dramatic valley below Eyjafjallajökull volcano. Free to visit — 20-minute flat walk from a small parking area. Water is warm (20–35°C) from a geothermal stream. Basic changing structure on site, no showers. The pool is 25m long. Algae on walls is normal — it's clean water. Go early morning or evening to avoid the modest crowds. Swimsuit and towel needed. Donations appreciated.",
+        fact:"The pool was completely buried in volcanic ash during the 2010 Eyjafjallajökull eruption. Volunteers dug it out by hand and restored it to its original state. It predates every paid hot spring in Iceland by decades.",
+        worth:"One of the most atmospheric free experiences in Iceland — a hidden geothermal pool flanked by mountains and glaciers. Go early morning. Combine with Seljalandsfoss (10-min drive) for a perfect morning."
+      },
+      {name:"Hestavaðsfoss & Steinbogafoss",tags:["Waterfall"],priority:"SKIP",time:"20–30 min",lat:63.533354,lng:-19.507462,what:"Two smaller waterfalls a short walk above Skógafoss on the hiking trail. Hestavaðsfoss has dramatic rocky framing; Steinbogafoss forms a natural arch of water.",fact:"These are the beginning of a chain of 20+ waterfalls cascading along the Skógar river all the way to Þórsmörk — one of Iceland's great multi-day hiking routes.",worth:"Only if at Skógafoss with time to spare. Otherwise keep moving.",
+        crowd:2
+      },
+      {name:"Reynisfjara Beach",tags:["Beach","Volcano"],priority:"MUST",time:"45–60 min",lat:63.405740,lng:-19.071619,what:"Black volcanic sand, towering basalt columns, sea caves, and the jagged Reynisdrangar sea stacks rising from the Atlantic. National Geographic-nominated as one of the world's most iconic beaches (2025). ⚠️ WARNING: Sneaker waves here are genuinely lethal — stay well back from the waterline and never turn your back on the ocean. Note: February 2026 storms reshaped the beach — some access may be limited.",fact:"Icelandic folklore says the Reynisdrangar stacks were trolls dragging a ship ashore before being caught by sunrise and turned to stone — their mast still sticks up from the sea.",worth:"Unmissable. The hexagonal basalt columns are among the best in the world. Obey ALL wave warning signs — people die here every year.",
+        crowd:5
+      },
+      {name:"Víkurfjara Black Sand Beach",tags:["Beach"],priority:"REC",time:"20–30 min",lat:63.414256,lng:-19.010413,what:"A slightly wilder, less-visited beach west of Vík with dramatic views back toward Dyrhólaey arch. True Adventure Iceland operates ATV and horse-riding tours on the black sand here if pre-booked.",fact:"This beach has safer wave conditions than Reynisfjara due to a different angle relative to the swell — but always remain cautious on Icelandic black sand beaches.",worth:"Good if Reynisfjara is very crowded. The ATV tours are genuinely fun if pre-booked.",
+        crowd:2
+      },
+      {name:"Black Crust Pizzeria",tags:["Food & Drink"],priority:"REC",time:"30–45 min",lat:63.417638,lng:-19.002775,what:"Hands-down the best restaurant in Vík — handcrafted pizzas with excellent Icelandic toppings. The lamb pizza is outstanding. Very popular so arrive early or expect a wait.",fact:"Named for the volcanic black sand and dramatic landscape. Vík has the highest annual rainfall in Iceland — partly why it's so verdantly green.",worth:"Dinner here is the right move after a long Day 3. Vík i Mýrdal Church is a 2-minute drive — get the photo.",
+        crowd:3
+      },
+      {name:"Vík i Mýrdal Church",tags:["Church","Landmark"],priority:"REC",time:"10–15 min",lat:63.420502,lng:-19.002880,what:"The iconic red-roofed white church on the hill above Vík — one of Iceland's most photographed buildings. Doubles as an emergency evacuation shelter in case of a Katla eruption.",fact:"If Katla erupts, a jökulhlaup (glacial flood) could reach Vík within minutes. The church hill is the designated evacuation point — the church can hold the entire village population.",worth:"A 10-minute stop for one of Iceland's classic photographs. The view over the black sand and sea stacks is spectacular.",
+        crowd:4
+      },
+      {name:"Katla Ice Cave",tags:["Glacier","Cave"],priority:"REC",time:"2–3 hours (guided)",lat:63.549698,lng:-18.827067,what:"Guided ice cave tour under Mýrdalsjökull glacier — the ice is jet black from volcanic ash deposited by Katla eruptions. The contrast of black volcanic ice, white glacier, and electric-blue formations is unlike any other ice cave in Iceland. Must be pre-booked.",fact:"The black color is volcanic tephra from Katla's eruptions, compressed into the glacier over centuries. Katla erupts on average every 40–80 years — the last major eruption was 1918, making it significantly overdue.",worth:"If you can only do one ice cave this trip, Katla is more dramatic than the popular blue caves. Pre-book. Skip if already maxed on Day 3.",
+        crowd:3
+      },
+      {name:"Uxafótafoss",tags:["Waterfall"],priority:"SKIP",time:"20–30 min",lat:63.423099,lng:-18.949279,what:"A lesser-known waterfall east of Vík, accessible via a short walk. Peaceful and uncrowded.",fact:"Named for 'ox-foot' in Old Norse — the rock formation near the base reportedly resembles an ox's hoof.",worth:"Skip unless specifically hunting waterfalls. Day 3 has much better ones.",
+        crowd:1
+      },
+      {name:"Hundafoss & Svartifoss (Skaftafell)",tags:["Waterfall","National Park"],priority:"MUST",time:"1.5–2 hours",lat:64.019934,lng:-16.980513,what:"The hike to Svartifoss passes Hundafoss before arriving at one of Iceland's most architecturally stunning waterfalls: a slim column of water dropping over perfect hexagonal basalt columns that look like a cathedral organ. The design of Hallgrímskirkja church was directly inspired by Svartifoss. Medium difficulty hike, well-marked trail.",fact:"Svartifoss ('Black Falls') gets its name from the dark basalt columns. The same geological process created Reynisfjara's sea cliff, Giant's Causeway in Ireland, and Fingal's Cave in Scotland.",worth:"Absolutely do this hike — Svartifoss is one of Iceland's most unique waterfalls. Go early or late to avoid tour bus crowds.",
+        crowd:2
+      },
+      {name:"Skógar Campsite (STAY)",tags:["Landmark"],priority:"MUST",time:"Overnight",lat:63.527953,lng:-19.512679,what:"Your Day 3 base near Vík or Skógar. If staying in Vík, Black Crust Pizzeria for dinner. Check the Katla volcanic activity forecast at vedur.is before sleeping.",fact:"Sleeping on Iceland's south coast means camping in the shadow of three major active volcanic systems: Eyjafjallajökull, Katla, and Grímsvötn.",worth:"Rest well — Day 4 through glacier country is another long, spectacular day.",
+        crowd:3
+      },
+      {
+        name:"⛽ N1 Vík — CRITICAL FUEL STOP",
+        tags:["Fuel Stop"],
+        priority:"MUST",
+        time:"10 min",
+        lat:63.4195,lng:-19.0042,
+        logistics:true,
+        critical:true,
+        fuelAlert:"⚠️ CRITICAL: Fill to 100% here. Next station is Kirkjubæjarklaustur (76km). After that, Höfn is 205km away — one of Iceland's longest fuel gaps.",
+        what:"N1 Víkurskáli, Austurvegur 18, Vík. Open daily. Fill completely — the stretch from Vík east to Höfn via Kirkjubæjarklaustur is one of the most fuel-critical stretches in Iceland. You MUST also stop at Kirkjubæjarklaustur tomorrow morning before Skaftafell. Self-service pumps, card required.",
+        fact:"The 205km from Kirkjubæjarklaustur to Höfn has zero fuel stations. A standard 4WD SUV getting 10L/100km needs 20+ litres just for that stretch — don't gamble with a partial tank.",
+        worth:"⚠️ Non-negotiable. This is the most important fuel stop of the entire Ring Road trip."
+      ,
+        crowd:3
+      },
+      {
+        name:"🛒 Kjarval Vík — Emergency Groceries",
+        tags:["Grocery"],
+        priority:"REC",
+        time:"15 min",
+        lat:63.419,lng:-19.003,
+        logistics:true,
+        fuelAlert:"🛒 Limited selection & expensive — only if you need supplies for tomorrow's remote drive.",
+        what:"Vík's only grocery store is a small Kjarval convenience store. Very limited selection and high prices — locals drive to Selfoss for their real shopping. If you need basics (water, bread, snacks for tomorrow's remote Day 4), grab them here or at the N1 Nesti shop. Stock up for the full Day 4 drive to Skaftafell — no affordable options between here and Höfn.",
+        fact:"Vík has around 500 permanent residents, making it the most remote village on Iceland's south coast. It's also one of the rainiest places in Iceland.",
+        worth:"Only if you didn't stock up in Selfoss or Hvolsvöllur. The N1 Nesti shop is actually better stocked than Kjarval for road-trip essentials."
+      ,
+        crowd:2
+      }
+    ]
+  },
+  {
+    day:4, title:"Glaciers & Diamond Beach",
+    theme:"Europe's largest glacier, floating icebergs, and diamonds on black sand.",
+    mapsUrl:"https://www.google.com/maps/dir/?api=1&origin=64.027528,-16.975308&destination=64.418049,-15.397797&waypoints=64.020996,-16.979806|64.065426,-16.863473|64.015774,-16.365724|64.021805,-16.394896|64.045485,-16.177878|64.044334,-16.177662|64.048549,-16.179274|64.049362,-16.180597&travelmode=driving",
+    stops:[
+      {
+        name:"⛽ N1 Kirkjubæjarklaustur — FILL TO 100%",
+        tags:["Fuel Stop","Grocery"],
+        priority:"MUST",
+        time:"20–30 min",
+        lat:63.7872,lng:-18.0558,
+        logistics:true,
+        critical:true,
+        fuelAlert:"⚠️ CRITICAL: Fill completely here. Next fuel is Höfn, 205km away. No exceptions.",
+        what:"N1 Skaftárskáli in Kirkjubæjarklaustur ('Klaustur'). The village also has a small Samkaup supermarket — pick up food for the day since there's nothing affordable between here and Höfn. The N1 here has hot food, sandwiches, and the famous Icelandic pylsa (hot dog). Fill your tank to 100% — this cannot be stressed enough.",
+        fact:"Kirkjubæjarklaustur is the only settlement with fuel between Vík and Höfn — a 280km stretch. The name means 'church farm cloister' and locals just call it 'Klaustur' (3 syllables: KLOYS-tour).",
+        worth:"⚠️ Do not leave Klaustur without a full tank. The 205km to Höfn is one of the longest fuel gaps on any major road in Western Europe."
+      ,
+        crowd:2
+      },
+      {name:"Svartifoss & Magnúsarfoss",tags:["Waterfall","National Park"],priority:"MUST",time:"1.5–2 hours",lat:64.027528,lng:-16.975308,what:"Start the day with the Svartifoss hike (if not done Day 3). Magnúsarfoss is a smaller but beautiful fall nearby, usually visited as part of the same trail circuit. The Skaftafell visitor center has good maps and rangers who advise on conditions.",fact:"Skaftafell was Iceland's most visited national park before being absorbed into Vatnajökull National Park in 2008 — now the largest national park in Europe at 14,141 km².",worth:"Must do if skipped Day 3. The basalt columns at Svartifoss are extraordinary.",
+        crowd:4
+      },
+      {name:"Skaftafellsjökull Glacier",tags:["Glacier"],priority:"MUST",time:"30–45 min",lat:64.065426,lng:-16.863473,what:"An outlet glacier of Vatnajökull you can walk right up to the terminal moraine and touch. The ice face is visibly retreating — information boards show how far back it has pulled in the last 100 years. Striking blue-grey ice tongue.",fact:"Skaftafellsjökull has retreated over 1.5km since 1900, and the pace has accelerated dramatically since 2000. The grey morainic debris is rock material the glacier has carved and carried.",worth:"A humbling encounter with a living glacier. The 10-minute walk to the ice face is easy and impressive.",
+        crowd:3
+      },
+      {name:"Fjallsárlón Iceberg Boat Tours",tags:["Lagoon","Glacier"],priority:"REC",time:"30–45 min",lat:64.015774,lng:-16.365724,what:"Fjallsárlón is the quieter, more intimate cousin of Jökulsárlón — smaller icebergs, fewer people, and zodiac boat tours that get closer to the glacier face. The elevated viewpoint above gives a stunning overview.",fact:"Fjallsárlón only appeared in the mid-20th century as the glacier retreated. It's now approximately 1.8km² and still expanding.",worth:"If short on time, do Jökulsárlón instead. But if doing both, Fjallsárlón first (it's west) gives a beautiful, uncrowded preview.",
+        crowd:2
+      },
+      {name:"Fjallsárlón",tags:["Lagoon","Glacier"],priority:"REC",time:"20–30 min",lat:64.021805,lng:-16.394896,what:"Walk the lakeside of Fjallsárlón for close-up views of the smaller icebergs. Often empty midweek. The glacier face is very close and you can hear it creak.",fact:"On warm summer days you can sometimes hear and see ice calving from Fjallsjökull glacier directly into the lagoon.",worth:"Pair with the boat tour or do a quick 20-min lakeside walk before heading to Diamond Beach.",
+        crowd:2
+      },
+      {name:"Diamond Beach Parking",tags:["Beach","Glacier"],priority:"MUST",time:"30–45 min",lat:64.045485,lng:-16.177878,what:"Icebergs that drift through Jökulsárlón's outlet channel wash ashore on this black sand beach before melting. The contrast of glittering translucent ice on jet-black volcanic sand is otherworldly. Visit at different light times — sunrise and sunset transform the ice colors.",fact:"Each piece of ice on Diamond Beach is between 1,000 and 1,500 years old. You're touching ancient climate history that fell as snow on Vatnajökull centuries ago.",worth:"One of the most photographed spots in Iceland for good reason. Walk the whole beach, not just the entry point.",
+        crowd:5
+      },
+      {name:"Diamond Beach",tags:["Beach","Glacier"],priority:"MUST",time:"Included above",lat:64.044334,lng:-16.177662,what:"The heart of Diamond Beach — where the largest ice pieces cluster. Walk east and west from the parking for different compositions. Seals sometimes haul out on the ice here.",fact:"The largest icebergs on the beach can be taller than a person — they look small from the parking lot but are monumental up close.",worth:"Spend at least 30 solid minutes here. The scale and silence is profound.",
+        crowd:5
+      },
+      {name:"Jökulsárlón Glacier Lagoon Boat Tours",tags:["Lagoon","Glacier"],priority:"MUST",time:"1.5–2 hours",lat:64.048549,lng:-16.179274,what:"Iceland's deepest lake filled with floating icebergs calved from Breiðamerkurjökull glacier. Icebergs range from small chunks to multi-story building-sized masses. Amphibious boat tours take you among the icebergs for 45 minutes. Seals often lounge on the ice. Appeared in two James Bond films.",fact:"Jökulsárlón was glacier until the early 20th century. It first appeared on maps in 1934 and is now 248m deep — growing by ~500m per year as Vatnajökull retreats.",worth:"Unmissable. The boat tour is worth it for getting genuinely close to the icebergs. Book online in advance.",
+        crowd:5
+      },
+      {name:"Viewpoint over Jökulsárlón",tags:["Viewpoint","Lagoon"],priority:"REC",time:"15–20 min",lat:64.049362,lng:-16.180597,what:"Elevated viewpoint on the road bridge over Jökulsárlón's outlet — look east over the full lagoon, west toward Diamond Beach. The only spot where you can see both simultaneously.",fact:"The bridge crossing the lagoon outlet was the most expensive single road project in Iceland's history when built — the constant ice movement makes it an engineering challenge.",worth:"Take 15 minutes for the full panoramic context — it's right on the road, no detour needed.",
+        crowd:4
+      },
+      {
+        name:"♨️ Hoffell Hot Pots — FREE Glacier-View Pools",
+        tags:["Free Hot Spring","Hot Spring"],
+        priority:"REC",
+        time:"30–45 min",
+        lat:64.4170,lng:-15.4024,
+        freespring:true,
+        crowd:1,
+        fuelAlert:"♨️ Free or nominal fee — small natural pools with glacier views.",
+        what:"A cluster of small natural geothermal tubs near the Hoffell farm, with dramatic views toward Vatnajökull glacier. Very remote and nearly always empty. Basic facilities. Water temperature around 38–42°C. Combine with the Hoffell glacier hiking area stop. Access via a short gravel road from the Ring Road.",
+        fact:"Hoffell sits in one of the most remote inhabited corners of Iceland — the few farming families here have been using these hot pots for generations. The Blue Lagoon company has announced plans to develop this area, so visit while it's still free and wild.",
+        worth:"One of the quietest soaks in Iceland with some of the best glacier views. Nearly always just you. Don't miss it if you're this far east."
+      },
+      {name:"Hoffell Glacier Hiking Area",tags:["Glacier","National Park"],priority:"SKIP",time:"1–2 hours",lat:64.418049,lng:-15.397797,what:"A quieter eastern approach to Vatnajökull's outlet glaciers with wild Hoffell hot pots nearby. Good alternative glacier access if Skaftafell is crowded.",fact:"The Hoffell hot pots are natural geothermal pools near the glacier — a bizarrely wonderful combination of ice and hot water in close proximity.",worth:"Skip unless specifically wanting a less-visited glacier experience. Day 4 is already glacier-heavy.",
+        crowd:1
+      },
+      {name:"Skaftafell Campground (STAY)",tags:["National Park"],priority:"MUST",time:"Overnight",lat:64.018,lng:-16.975,what:"Excellent campsite inside Vatnajökull National Park with hot showers, a restaurant, and a great visitor center. Fall asleep under Europe's largest glacier. In summer, the midnight sun keeps it light — bring a good eye mask.",fact:"On a clear day from the campsite you can see Hvannadalshnúkur, Iceland's highest peak at 2,110m, poking above the glacier ice sheet.",worth:"Perfect base. The Skaftafell ranger hikes depart at 10am — consider joining one.",
+        crowd:3
+      },
+      {
+        name:"💊 Lyfja Pharmacy — Höfn",
+        tags:["Pharmacy"],
+        priority:"MUST",
+        time:"10 min if needed",
+        lat:64.2524,lng:-15.2082,
+        logistics:true,
+        crowd:1,
+        fuelAlert:"💊 Only pharmacy between Selfoss and Egilsstaðir (180km ahead).",
+        what:"Lyfja Pharmacy, Litlabrú 1, Höfn. Hours: Mon–Fri 10:00–18:00. Closed weekends — plan accordingly. This is the only pharmacy between Selfoss (Day 2) and Egilsstaðir (Day 5). Stock up on any needed items. For emergencies outside hours, the Höfn Health Centre is nearby.",
+        fact:"Höfn's pharmacy serves the entire southeast coast — a region covering hundreds of kilometers with fewer than 2,000 permanent residents.",
+        worth:"Only if you need it. Check your supplies here — the gap to the next pharmacy (Egilsstaðir) is significant."
+      },
+      {
+        name:"⛽ N1 Höfn + 🛒 Nettó Höfn",
+        tags:["Fuel Stop","Grocery","Restaurant"],
+        priority:"MUST",
+        time:"30–45 min",
+        lat:64.2524,lng:-15.2082,
+        logistics:true,
+        fuelAlert:"⛽ Fill in Höfn before or after Jökulsárlón. Next fuel: Djúpivogur (60km, limited) or Egilsstaðir (166km).",
+        what:"N1 Höfn (Vesturbraut 1) is open Mon–Fri 8:00–22:00, Sat 9:00–22:00, Sun 10:00–22:00. The Nettó supermarket in Höfn is the last proper grocery store before Egilsstaðir on Day 5 — stock up for Day 5's long drive through the East Fjords. Höfn is also famous for its langoustine (lobster) — Pakkhús restaurant or Hafnarbuðin are the best for langoustine soup/tails.",
+        fact:"Höfn means 'harbour' in Icelandic. The town holds an annual Lobster Festival (Humarhátíð) every summer celebrating the local langoustine catch — considered some of the finest in the world.",
+        worth:"Fill up here AND restock groceries. Höfn's langoustine is genuinely world-class — if budget allows, lunch or dinner here is highly recommended."
+      ,
+        crowd:2
+      }
+    ]
+  },
+  {
+    day:5, title:"East Fjords & Waterfalls",
+    theme:"Remote fjords, jaw-dropping basalt canyons, and Iceland's third-highest waterfall.",
+    mapsUrl:"https://www.google.com/maps/dir/?api=1&origin=64.833747,-13.876007&destination=65.258312,-14.406889&waypoints=64.926479,-13.915039|65.163270,-15.306927|65.174507,-15.274037|65.095138,-14.889212|65.083830,-14.884071|65.082074,-14.853861|65.268608,-14.315181|65.303064,-14.446987&travelmode=driving",
+    stops:[
+      {name:"Stöðvarfjörður",tags:["Town","Viewpoint"],priority:"SKIP",time:"20–30 min",lat:64.833747,lng:-13.876007,what:"A tiny East Fjord fishing village with colorful houses and dramatic fjord scenery. The Petra's Stone Collection museum (one woman's 80-year obsession with Icelandic minerals and crystals) is a genuine curiosity.",fact:"Petra Sveinsdóttir spent her entire life collecting stones from local fjords. The collection fills her house and garden — over 4,000 rocks including rare zeolites, jasper, and obsidian.",worth:"Skip unless you love minerals or quirky Icelandic experiences. Fjord views are free and stunning.",
+        crowd:1
+      },
+      {name:"Gilsárfoss",tags:["Waterfall"],priority:"SKIP",time:"15–20 min",lat:64.926479,lng:-13.915039,what:"A small but pretty waterfall on the Gilsá river near the East Fjords. Quick roadside stop.",fact:"One of many glacially-fed waterfalls draining Vatnajökull's eastern edges into the fjords.",worth:"Skip — Day 5 has much more spectacular waterfalls ahead.",
+        crowd:1
+      },
+      {name:"Stuðlagil Canyon",tags:["Canyon"],priority:"MUST",time:"2–3 hours",lat:65.163270,lng:-15.306927,what:"Iceland's most dramatic basalt column canyon, only fully accessible since 2009 when a hydroelectric dam lowered the river level to reveal the columns. The east-bank hike (50 min each way) leads to main viewpoints where basalt organ-pipes flank a turquoise glacial river far below. New viewing platforms installed summer 2025 significantly improve the west bank too.",fact:"Stuðlagil was almost completely hidden underwater until the Kárahnjúkar dam lowered the Jökla river. It went from an unknown local stream to one of Iceland's most photographed sites within a decade.",worth:"Non-negotiable if you can hike. The most dramatic canyon scenery in Iceland. Wear sturdy shoes — trail can be slippery.",
+        crowd:3
+      },
+      {name:"Stuðlafoss Waterfall",tags:["Waterfall"],priority:"REC",time:"20–30 min",lat:65.174507,lng:-15.274037,what:"Located near the Stuðlagil access road, this waterfall flows between basalt columns creating a beautiful setting that echoes the larger canyon. Often visited as a quick stop before the main canyon hike.",fact:"Part of the same geological sequence of basalt formations running through East Iceland — all formed by the same cooling lava flow approximately 2–3 million years ago.",worth:"Easy add-on to the Stuðlagil visit.",
+        crowd:2
+      },
+      {name:"Hengifoss",tags:["Waterfall"],priority:"MUST",time:"2–2.5 hours",lat:65.095138,lng:-14.889212,what:"Iceland's third-highest waterfall at 128m, but the real spectacle is the approach: canyon walls striped in vivid red and black bands — ancient lava flows alternating with red oxidized soil layers. Litlanesfoss nearby has perfect hexagonal basalt columns framing the falls. The two together make this hike outstanding.",fact:"The red stripes in the canyon walls are paleosols — ancient soil layers that formed between lava eruptions, then oxidized over millennia. Each red stripe represents hundreds to thousands of years between eruptions.",worth:"One of Iceland's most visually interesting hikes. The geology is as impressive as the waterfall itself. Go early morning before tour buses arrive.",
+        crowd:3
+      },
+      {name:"Litlanesfoss",tags:["Waterfall"],priority:"MUST",time:"En route to Hengifoss",lat:65.083830,lng:-14.884071,what:"Passed on the way to Hengifoss — a 30m waterfall perfectly framed by a complete ring of hexagonal basalt columns. Many consider it more beautiful than Hengifoss itself.",fact:"The hexagonal columns at Litlanesfoss are unusually complete and symmetrical, making this one of the best examples of columnar basalt jointing in Iceland.",worth:"Don't walk past — stop 15–20 minutes here on the way up.",
+        crowd:3
+      },
+      {name:"Hölknárfoss",tags:["Waterfall"],priority:"SKIP",time:"15–20 min",lat:65.082074,lng:-14.853861,what:"A smaller waterfall a few hundred meters past Litlanesfoss on the trail. Less impressive than its neighbors but part of the same river system.",fact:"The series of waterfalls on this trail all share the same glacially-fed river draining from the highlands above Egilsstaðir.",worth:"Only visit if already on the trail — not a standalone stop.",
+        crowd:1
+      },
+      {name:"Fardagafoss",tags:["Waterfall"],priority:"SKIP",time:"30–45 min",lat:65.268608,lng:-14.315181,what:"A beautiful twin-stream waterfall above Egilsstaðir, accessible by a moderate 30-min hike. Excellent views over the Egilsstaðir valley and Lagarfljót lake.",fact:"The name relates to the old Icelandic 'Moving Day' tradition — May 26th was historically when farm workers could leave their employers. The falls were considered lucky to wash in on this day.",worth:"Skip if tired after Hengifoss and Vök — similar terrain. Good option if you have energy left.",
+        crowd:1
+      },
+      {name:"Vök Baths",tags:["Hot Spring","Spa"],priority:"MUST",time:"1.5–2 hours",lat:65.303064,lng:-14.446987,what:"One of Iceland's most architecturally stunning geothermal spas — two floating infinity pools built directly over a natural hot spring in Lake Urriðavatn. Warm pool water meets cold lake water at the edges. The views across the lake are extraordinary. Far less touristy than Blue Lagoon.",fact:"'Vök' means 'hole in the ice' in Icelandic, referencing the natural hot spot locals used for centuries. The hot spring wells up through the lake bed — geothermal water mixing with surface lake water.",worth:"Absolutely worth it after a long day of hiking. Book in advance. Floating in warm water above a lake is a uniquely Icelandic experience.",
+        crowd:3
+      },
+      {name:"Camp Egilsstaðir (STAY)",tags:["Town"],priority:"MUST",time:"Overnight",lat:65.258312,lng:-14.406889,what:"Either stay in Egilsstaðir (largest town in East Iceland, good services) or take the spectacular mountain road to Seyðisfjörður — a gorgeous fjord village with colorful wooden houses and its own Rainbow Street.",fact:"Seyðisfjörður is the only place the regular Smyril Line ferry from Denmark docks — some travelers arrive in Iceland by sailing through the Faroe Islands.",worth:"If energy allows, drive to Seyðisfjörður for the evening — the fjord scenery on the drive in is extraordinary.",
+        crowd:2
+      },
+      {
+        name:"💊 Lyfja Pharmacy — Egilsstaðir",
+        tags:["Pharmacy"],
+        priority:"MUST",
+        time:"10 min if needed",
+        lat:65.2683,lng:-14.3948,
+        logistics:true,
+        crowd:1,
+        fuelAlert:"💊 Only full pharmacy in East Iceland. Stock up before heading north.",
+        what:"Lyfja Pharmacy, Kaupvangur 6, Egilsstaðir. Hours: Mon–Fri 10:00–18:00, Sat 10:00–14:00. This is the only well-stocked pharmacy in East Iceland — the next ones are in Akureyri (Day 7) or Húsavík. Egilsstaðir also has a Health Centre (Lagarás 17–19) for any medical needs.",
+        fact:"Egilsstaðir is the administrative and services hub of East Iceland — despite feeling small, it has most services you'd find in a larger city, including a hospital.",
+        worth:"Stop if you need anything medical. Otherwise walk past. Combined with the grocery stop next door."
+      },
+      {
+        name:"⛽ Orkan Egilsstaðir + 🛒 Nettó/Bónus Egilsstaðir",
+        tags:["Fuel Stop","Grocery"],
+        priority:"MUST",
+        time:"30–45 min",
+        lat:65.2683,lng:-14.3948,
+        logistics:true,
+        fuelAlert:"⛽ Fill up in Egilsstaðir — cheapest fuel in East Iceland (Orkan). Stock groceries for Day 6.",
+        what:"Orkan is the cheapest station in Egilsstaðir. Nettó and Bónus supermarkets are both here — this is the last proper cheap grocery shopping before Akureyri (Day 7). Stock up for 2 days: Day 6 around Mývatn has expensive tourist cafes only. Egilsstaðir also has a Vínbúðin (state alcohol store) if needed.",
+        fact:"Egilsstaðir is Iceland's 'gateway to the East' — the only town with a real airport east of Reykjavík. Orkan typically runs 5–10 ISK/litre cheaper than N1 across Iceland.",
+        worth:"Essential stop. Bónus here is one of the few budget supermarkets east of Selfoss — don't miss it."
+      ,
+        crowd:2
+      }
+    ]
+  },
+  {
+    day:6, title:"Mývatn & Húsavík",
+    theme:"Volcanic moonscapes, hot caves, lava labyrinths, and Iceland's whale-watching capital.",
+    mapsUrl:"https://www.google.com/maps/dir/?api=1&origin=65.640076,-16.808632&destination=66.047451,-17.343908&waypoints=65.641379,-16.808159|65.630895,-16.847612|65.626356,-16.883008|65.608785,-16.877921|65.602817,-16.928404|65.603860,-16.996105|65.682778,-17.550192|66.052193,-17.360522&travelmode=driving",
+    stops:[
+      {name:"Námafjall Hverir Viewpoint",tags:["Geothermal"],priority:"MUST",time:"30–45 min",lat:65.641379,lng:-16.808159,what:"A completely surreal geothermal area that looks more like Mars than Earth: boiling mud pots, sulfuric steam vents (fumaroles), and bright yellow sulfur deposits across a rust-red hillside. The smell is overwhelming hydrogen sulfide. Bring a bug head net in summer — midges near Mývatn can be intense.",fact:"The ground temperature directly beneath your feet in the active areas exceeds 200°C. Stay strictly on the marked paths — the crust can be dangerously thin.",worth:"Non-negotiable. This is the most alien landscape in Iceland. Go early morning for fewer crowds and better light on the yellow sulfur deposits.",
+        crowd:4
+      },
+      {name:"Sulfuric Smoker (Hverir)",tags:["Geothermal"],priority:"MUST",time:"Included with Hverir",lat:65.640076,lng:-16.808632,what:"The most active fumarole vents at the Hverir area — clouds of sulfur steam rising dramatically from the hillside. Walk among the vents (on path) and feel the heat radiating from the ground.",fact:"These fumaroles are direct connections to the magma chamber below — the steam is superheated water that has been in contact with cooling magma.",worth:"Combine with the main Hverir viewpoint visit — they're the same location.",
+        crowd:4
+      },
+      {name:"Earth Lagoon Mývatn (Nature Baths)",tags:["Geothermal","Spa"],priority:"MUST",time:"1.5–2 hours",lat:65.630895,lng:-16.847612,what:"The 'Blue Lagoon of the North' — geothermally heated milky-blue pools overlooking Lake Mývatn and the surrounding volcanic landscape. Less crowded, more dramatic, and arguably more beautiful than the famous Blue Lagoon. Milky color comes from silica and sulfur. Book in advance.",fact:"The geothermal water comes from Bjarnarflag power plant's wastewater — the water temperature holds steady at 36–40°C year-round regardless of outside temperature.",worth:"Book in advance. The best geothermal bathing in North Iceland — beats the Blue Lagoon for atmosphere and scenery.",
+        crowd:4
+      },
+      {name:"Grjótagjá (Jon Snow Cave)",tags:["Cave","Geothermal"],priority:"MUST",time:"20–30 min",lat:65.626356,lng:-16.883008,what:"A dramatic lava cave with a geothermal lake inside — the crystal-blue water is stunning but unfortunately too hot to swim (43–48°C since 1970s seismic activity). Famous as the filming location for Jon Snow and Ygritte's cave scene in Game of Thrones Season 3. Go early — the narrow entrance gets very crowded.",fact:"Before a series of earthquakes in the 1970s raised the water temperature, locals bathed in Grjótagjá regularly. The cave sits directly on the Mid-Atlantic Ridge fault line.",worth:"Must see even if you never watched Game of Thrones — the cave itself is spectacular. Arrive early; the space is small and crowds build quickly.",
+        crowd:4
+      },
+      {name:"Viewpoint from Hverfjall Volcano",tags:["Volcano","Viewpoint"],priority:"REC",time:"1–1.5 hours",lat:65.608785,lng:-16.877921,what:"A 2,500-year-old tephra crater — essentially a perfectly circular volcanic ring. Walk the 3km rim circuit for 360° views over Lake Mývatn, Dimmuborgir, the Krafla volcanic system, and distant glaciers on clear days. Ascent takes 20–30 minutes.",fact:"Hverfjall formed in a single explosive eruption 2,500 years ago that showered the entire Mývatn basin in volcanic cinders (tephra). The crater is 1km wide and 140m deep.",worth:"Highly recommended — seeing the whole Mývatn volcanic landscape from above makes all the other stops make more sense.",
+        crowd:3
+      },
+      {name:"Dimmuborgir",tags:["Volcano","Landmark"],priority:"REC",time:"45–60 min",lat:65.602817,lng:-16.928404,what:"A labyrinthine lava field of twisted pillars, arches, caves, and hollow towers formed when lava flowed over a shallow lake 2,300 years ago. Walk the marked trails. The 'Church' (Kirkjan) — a massive hollow lava tube arch — is the highlight.",fact:"In Icelandic folklore, Dimmuborgir ('Dark Castles') is home to the 13 Yule Lads — Iceland's mischievous Christmas trolls. The metal band Dimmu Borgir named themselves after this place.",worth:"Atmospheric and unique — unlike any other lava field in Iceland. Budget an hour to walk the inner circuit and find the Kirkjan arch.",
+        crowd:3
+      },
+      {name:"Mývatn Lake",tags:["National Park","Viewpoint"],priority:"REC",time:"20–30 min",lat:65.603860,lng:-16.996105,what:"The lake itself is Iceland's fourth largest and a globally important wetland — home to 15 breeding species of duck, more than anywhere else in the world. The pseudo-craters on the south shore (Skútustaðagígar) look like mini-volcanoes but are formed by steam explosions.",fact:"The midges that swarm over Mývatn in summer are so dense they appear as fog from a distance — but they don't bite. They're a critical food source for the extraordinary duck population.",worth:"Drive the 38km lake circuit for full context. The pseudo-craters at Skútustaðir are a quick 20-min loop walk — do it.",
+        crowd:3
+      },
+      {name:"Goðafoss Waterfall",tags:["Waterfall"],priority:"MUST",time:"30–45 min",lat:65.682778,lng:-17.550192,what:"The 'Waterfall of the Gods' — a wide, horseshoe-shaped cascade where the Skjálfandafljót river drops 12m in a broad curved sweep. Beautiful from both the east and west banks (a bridge connects them). One of Iceland's most majestic and accessible waterfalls.",fact:"In the year 1000 AD, the Lawspeaker Þorgeir Ljósvetningagoði was tasked with deciding whether Iceland should adopt Christianity or remain pagan. After a night of contemplation he announced Christianity, then threw his pagan idols into this waterfall — hence 'Waterfall of the Gods.'",worth:"Absolutely do it — one of Iceland's most historically significant and visually stunning waterfalls. The story behind the name makes it even better.",
+        crowd:4
+      },
+      {name:"Geosea – Geothermal Sea Baths",tags:["Geothermal","Spa"],priority:"REC",time:"1.5–2 hours",lat:66.052193,lng:-17.360522,what:"Geothermal pools perched directly above the Arctic Ocean in Húsavík — views of the fjord, mountains, and (in summer) the midnight sun are extraordinary. The water is geothermally heated seawater — saltier and warmer than typical hot pools.",fact:"The hot spring water is geothermally heated ocean water filtered up through the rock — it reaches the pools at about 70°C and is cooled to a comfortable 38°C. The iodine-rich salt water is reportedly beneficial for skin.",worth:"If not completely bathed-out after Mývatn Nature Baths, Geosea has a dramatically different setting — the sea views make it unique.",
+        crowd:3
+      },
+      {
+        name:"♨️ Lýtingsstaðir — FREE Geothermal Pool (near Mývatn)",
+        tags:["Free Hot Spring","Hot Spring"],
+        priority:"REC",
+        time:"30–45 min",
+        lat:65.6086,lng:-17.0125,
+        freespring:true,
+        crowd:1,
+        fuelAlert:"♨️ Free, very quiet — locals only, rarely visited by tourists.",
+        what:"A small free geothermal pool near Mývatn lake, maintained by the local community. Rarely visited by tourists — far quieter than Earth Lagoon. Water temperature around 38°C. Basic changing shelter. Located a short drive south of the lake near the Lýtingsstaðir area. Ask locally for the exact access point as signage is minimal.",
+        fact:"Iceland has hundreds of these small community hot pools — before the commercial spa era, every rural community maintained a natural pool. This is one of the few near Mývatn still in its original form.",
+        worth:"A genuine Icelandic local experience if you can find it. Perfect after Grjótagjá and before Earth Lagoon — saves you the spa fee if budget is tight."
+      },
+      {
+        name:"💊 Lyfja Pharmacy — Húsavík",
+        tags:["Pharmacy"],
+        priority:"REC",
+        time:"10 min if needed",
+        lat:66.0485,lng:-17.338,
+        logistics:true,
+        crowd:1,
+        fuelAlert:"💊 Full pharmacy in Húsavík — Akureyri also has one (Day 7).",
+        what:"Lyfja Pharmacy, Stórigarður 13, Húsavík. Hours: Mon–Fri 10:00–18:00, Sat 10:00–14:00. One of two pharmacies in North Iceland (Akureyri is the other). Stock up on any needs before the western drive on Day 7.",
+        fact:"Húsavík's pharmacy also stocks basic first-aid and outdoor-specific supplies — useful for the active portions of the trip.",
+        worth:"Only if needed. Akureyri on Day 7 has a larger pharmacy (Akureyrarapótek) with fuller stock."
+      },
+      {name:"Húsavík",tags:["Town"],priority:"REC",time:"1–2 hours",lat:66.047451,lng:-17.343908,what:"Iceland's whale-watching capital. If you want to see humpback and minke whales, this is the best place in Iceland — tours run 2–3 hours and have a near-100% sighting rate in summer. The town also has Iceland's best whale museum. The colorful harbor is photogenic.",fact:"The film 'Eurovision Song Contest: The Story of Fire Saga' was filmed largely in Húsavík, which now has a small tourism industry around the film. The whale museum is genuinely world-class.",worth:"If whale watching is on your bucket list, book a tour here. Otherwise a short harbor walk and the whale museum are worth an hour.",
+        crowd:3
+      },
+      {
+        name:"⛽ N1 Húsavík + 🍽 Salthúsið Restaurant",
+        tags:["Fuel Stop","Restaurant"],
+        priority:"MUST",
+        time:"15–20 min fuel / 45–60 min dinner",
+        lat:66.0485,lng:-17.3378,
+        logistics:true,
+        fuelAlert:"⛽ Fill up in Húsavík. Next reliable cheap fuel: Akureyri (Day 7). Mývatn area stations are limited and expensive.",
+        what:"N1 Húsavík is a full-service station — fill up here before heading back toward Mývatn or on to Akureyri. For dinner, Salthúsið (The Salt House) on the harbor is a top-10 seafood restaurant in Iceland — langoustine, arctic char, and fresh fish from the day's catch. Book ahead in summer.",
+        fact:"Húsavík's harbor has been a fishing port since the 9th century — Viking explorer Garðarr Svavarsson wintered here in 870 AD, making it one of the earliest known human settlements in Iceland.",
+        worth:"Fill up here — Mývatn area prices are tourist-inflated. Salthúsið is worth the splurge if you haven't done langoustine yet."
+      ,
+        crowd:3
+      }
+    ]
+  },
+  {
+    day:7, title:"Akureyri & Westward",
+    theme:"Iceland's northern capital, a lighthouse peninsula, and canyon-carved highlands.",
+    mapsUrl:"https://www.google.com/maps/dir/?api=1&origin=65.670087,-18.042069&destination=65.332459,-20.570368&waypoints=65.682551,-18.090686|65.850944,-18.193105|65.849756,-18.196456|65.851904,-18.191115|65.488859,-20.358289|65.474815,-20.597391|65.333382,-20.571296&travelmode=driving",
+    stops:[
+      {name:"Forest Lagoon",tags:["Geothermal","Spa"],priority:"REC",time:"1.5–2 hours",lat:65.670087,lng:-18.042069,what:"A stunning new geothermal spa (opened 2022) nestled in a birch forest above Akureyri with views over the Eyjafjörður fjord. Infinity pools, sauna, and a swim-up bar. One of Iceland's most beautifully designed spas.",fact:"Built in a section of Iceland's northernmost forest — the birch trees here are rare in Iceland's largely treeless landscape. The designer deliberately integrated the pools into the tree line for a truly immersive forest-bath experience.",worth:"If not completely spa-d out from Mývatn and Húsavík, Forest Lagoon is genuinely special — the forest setting is unlike any other Icelandic pool.",
+        crowd:3
+      },
+      {name:"Akureyri",tags:["Town","Landmark"],priority:"REC",time:"1–2 hours",lat:65.682551,lng:-18.090686,what:"Iceland's second city (20,000 people) with a charming pedestrian shopping street, the Arctic Botanical Garden (northernmost in the world), and the beautiful Akureyri Church perched above town. Stop for coffee at a local café. Good fuel and grocery stop.",fact:"Akureyri has heart-shaped traffic lights instead of circular ones — a mental health initiative introduced during the 2008 financial crisis to improve residents' mood during difficult times.",worth:"Worth a 2-hour walkabout — particularly the church, harbor views, and main street. Good fuel/grocery stop before heading west.",
+        crowd:3
+      },
+      {
+        name:"💊 Akureyrarapótek — Best Pharmacy in North Iceland",
+        tags:["Pharmacy"],
+        priority:"REC",
+        time:"10–20 min if needed",
+        lat:65.6831,lng:-18.0932,
+        logistics:true,
+        crowd:1,
+        fuelAlert:"💊 Largest pharmacy outside Reykjavík — full stock, English-speaking staff.",
+        what:"Akureyrarapótek, Mýrarvegur / Kaupangur, Akureyri. Hours: Mon–Fri 10:00–18:00, Sat 10:00–16:00, Sun 12:00–16:00 (open Sundays — unique in Iceland). The best-stocked pharmacy outside Reykjavík. Also has Lyf og heilsa pharmacy at the hospital. English-speaking staff. After Akureyri, the next pharmacy is Borgarnes (Day 8) or Reykjavík.",
+        fact:"Akureyri is one of only two towns outside Reykjavík with a pharmacy open on Sundays — a significant advantage for travelers with weekend medical needs.",
+        worth:"Stock up here for the final days — especially if you need prescription medications or specialty items."
+      },
+      {
+        name:"♨️ Hofsós Infinity Pool — Nearly Free (1,175 ISK)",
+        tags:["Free Hot Spring","Hot Spring"],
+        priority:"SKIP",
+        time:"45–60 min (25-min detour off route)",
+        lat:65.8969,lng:-19.4094,
+        freespring:true,
+        crowd:2,
+        fuelAlert:"♨️ 1,175 ISK (~$8) — one of Iceland's most scenic pools, rarely crowded.",
+        what:"Hofsós community pool — technically not free but at 1,175 ISK (~$8) it feels like it. An infinity pool designed to flow into the Skagafjörður fjord — the view is extraordinary. 25-minute detour off the main Day 7 route. Very few tourists know about this. Open daily in summer. Bring cash or card. No frills — community pool with stunning design.",
+        fact:"Designed as a gift to the tiny town of Hofsós (population ~200) by two Icelandic sisters who grew up there. Often called the most beautiful swimming pool in Iceland — the infinity edge aligns perfectly with the fjord horizon.",
+        worth:"Worth the 25-minute detour if not completely spa'd out. Far less visited than Forest Lagoon or Vök Baths and equally stunning in a different way."
+      },
+      {
+        name:"⛽ Orkan Akureyri + 🛒 Nettó/Bónus Akureyri",
+        tags:["Fuel Stop","Grocery"],
+        priority:"MUST",
+        time:"30–45 min",
+        lat:65.6826,lng:-18.1007,
+        logistics:true,
+        fuelAlert:"⛽ Fill up in Akureyri — Orkan is the cheapest (Furuvellir, Högárbraut, or Mýrarvegur). Stock groceries for 2 days.",
+        what:"Orkan has three stations in Akureyri — all cheaper than N1. Download the Orkan app for a further discount. Nettó and Bónus are both in Akureyri — stock up for Days 7 and 8. This is the last major city until Reykjavík (Day 8/9). The stretch from Akureyri west toward Borgarnes and Hvammstangi has only small convenience stores.",
+        fact:"Akureyri is a 'smart refuel' hub — local tip from Icelandic drivers is to always top up in Akureyri before heading anywhere remote in North Iceland.",
+        worth:"Fill the tank and the cooler. Bónus has the best prices and Nettó is larger — either works for stocking up."
+      ,
+        crowd:3
+      },
+      {
+        name:"🍽 Strikið Restaurant, Akureyri",
+        tags:["Restaurant"],
+        priority:"REC",
+        time:"45–60 min",
+        lat:65.6824,lng:-18.0933,
+        logistics:true,
+        fuelAlert:"🍽 Best fine-dining in North Iceland — book ahead.",
+        what:"If you want one splurge meal in North Iceland, Strikið (Skipagata 14) is consistently rated the best restaurant in Akureyri — Icelandic lamb, arctic char, and seasonal tasting menus with fjord views. Open evenings only. Booking essential. Budget alternative: Bláa Kannan café on the main pedestrian street for coffee and sandwiches.",
+        fact:"Akureyri punches well above its size for food — several Michelin-listed restaurants in a city of 20,000 people. The local arctic char from Eyjafjörður fjord is particularly exceptional.",
+        worth:"Book ahead for Strikið if budget allows — it's a worthy splurge midway through the trip."
+      ,
+        crowd:3
+      },
+      {name:"Strýtan Dive Center",tags:["Diving","Viewpoint"],priority:"SKIP",time:"30–45 min",lat:65.850944,lng:-18.193105,what:"Famous among divers for a unique freshwater chimney rising from the sea floor — only accessible to advanced divers. The Hjalteyri area has a photogenic wooden picture-frame viewpoint over the fjord and a lighthouse.",fact:"The Strýtan geothermal chimney is the only known freshwater hot spring on the seafloor in a saltwater fjord. It rises 55m from the sea bed.",worth:"Skip unless diving or interested in lighthouse photography. The picture-frame is a cute 10-minute stop if passing.",
+        crowd:1
+      },
+      {name:"Hjalteyri Pictureframe",tags:["Viewpoint"],priority:"SKIP",time:"15 min",lat:65.849756,lng:-18.196456,what:"A wooden picture-frame art installation on a small peninsula north of Akureyri, framing the Eyjafjörður fjord landscape. Very instagrammable.",fact:"One of several art installations scattered around the Eyjafjörður fjord as part of an ongoing public art initiative.",worth:"Quick stop if you enjoy the photo opportunity — 15 minutes maximum.",
+        crowd:1
+      },
+      {name:"Hjalteyrarviti Lighthouse",tags:["Landmark","Viewpoint"],priority:"SKIP",time:"15–20 min",lat:65.851904,lng:-18.191115,what:"A small historic lighthouse at the tip of the Hjalteyri peninsula with views back toward Akureyri and the full length of Eyjafjörður fjord — Iceland's longest fjord.",fact:"Eyjafjörður stretches 60km inland — the longest fjord in Iceland. The mountains on both sides are up to 1,500m, creating a dramatic sheltered valley.",worth:"Combine with the pictureframe stop — 20 min total for the peninsula. Skip if running behind.",
+        crowd:1
+      },
+      {name:"Vatnsdalshólar View Point",tags:["Viewpoint","Volcano"],priority:"REC",time:"20–30 min",lat:65.488859,lng:-20.358289,what:"A hillside covered in over 1,000 small rounded lava mounds — one of Iceland's most geologically bizarre landscapes. The mounds were created by a massive landslide about 10,000 years ago. Quick roadside stop with a good elevated view.",fact:"The 1,000+ mounds cover about 2km² — created by the largest known landslide in Iceland's history, which blocked the Vatnsdalur valley and created a lake that eventually broke through.",worth:"Quick stop on the drive west — 20 minutes and genuinely weird landscape.",
+        crowd:2
+      },
+      {name:"Borgarvirki",tags:["Landmark","Volcano"],priority:"SKIP",time:"20–30 min",lat:65.474815,lng:-20.597391,what:"A natural basalt plug used as a Viking Age fortress. The 10m tall volcanic rock formation has natural defensive qualities that Viking settlers turned into a stronghold. Short walk around the formation.",fact:"Borgarvirki ('Fort-work') was used during the period of the Icelandic sagas (9th–13th centuries) as a refuge during local conflicts. The sagas describe battles fought here between rival chieftains.",worth:"Skip if tired — historically interesting but visually modest. Do it if you're a history/archaeology enthusiast.",
+        crowd:1
+      },
+      {name:"Kolugljúfur Canyon",tags:["Canyon","Waterfall"],priority:"MUST",time:"30–45 min",lat:65.333382,lng:-20.571296,what:"A dramatic hidden canyon in the West where the Víðidalsá river has carved through basalt into a narrow gorge with multiple waterfalls dropping from the sides. The Sjónarhorn viewpoint is the main overlook. Unexpectedly deep given the flat surrounding landscape.",fact:"Norse mythology attributes the canyon to the giantess Kola, who supposedly carved it by washing her wool in the river — her name giving the canyon its name. Actual cause: thousands of years of water erosion.",worth:"Absolutely worth it — one of Iceland's most underrated canyons. The short walk to the viewpoint is easy and the gorge is stunning.",
+        crowd:2
+      },
+      {name:"Sjónarhorn",tags:["Viewpoint","Canyon"],priority:"MUST",time:"Included with Kolugljúfur",lat:65.332459,lng:-20.570368,what:"The primary viewpoint platform directly over Kolugljúfur Canyon, looking down into the gorge where waterfalls drop into the narrow river far below.",fact:"The viewpoint was purpose-built after the canyon gained international attention in travel photography around 2015.",worth:"Walk here directly from the Kolugljúfur parking — it's the same stop.",
+        crowd:2
+      },
+      {name:"Hvammstangi (STAY)",tags:["Town"],priority:"MUST",time:"Overnight",lat:65.402,lng:-20.948,what:"A small town on the Vatnsnes Peninsula, famous for its seal colony at Illugastaðir. If you arrive with daylight, the seal colony is worth a detour (30-min drive) — hundreds of harbor seals haul out on the rocks.",fact:"The Vatnsnes Peninsula has one of Iceland's highest concentrations of harbor seals — over 250 animals year-round, with pups born in June.",worth:"Drive the Vatnsnes seal loop if arriving with energy — 30–45 minutes extra but rewarding.",
+        crowd:1
+      }
+    ]
+  },
+  {
+    day:8, title:"West Iceland → Reykjavík",
+    theme:"Hidden carbonated springs, epic hot springs, and arriving in the capital.",
+    mapsUrl:"https://www.google.com/maps/dir/?api=1&origin=64.895580,-22.338793&destination=64.146329,-21.934577&waypoints=64.373568,-21.564330&travelmode=driving",
+    stops:[
+      {name:"Rauðamelsölkelda – Carbonated Spring",tags:["Geothermal"],priority:"MUST",time:"20–30 min",lat:64.895580,lng:-22.338793,what:"One of Iceland's rarest geological features — a naturally carbonated cold spring that tastes like sparkling mineral water. Bring a bottle and fill it directly from the tap. Free and genuinely fizzy. Located in a quiet rural setting with no facilities.",fact:"Naturally carbonated springs are extremely rare in Iceland — most geothermal water is hot. This cold CO₂-charged spring is a geological anomaly: volcanic gases dissolving into groundwater without the usual heat.",worth:"A totally unique experience — drinking sparkling water straight from the ground in Iceland. Quick stop and highly memorable.",
+        crowd:2
+      },
+      {
+        name:"💊 Health Centre Pharmacy — Borgarnes",
+        tags:["Pharmacy"],
+        priority:"SKIP",
+        time:"10 min if needed",
+        lat:64.538,lng:-21.921,
+        logistics:true,
+        crowd:1,
+        fuelAlert:"💊 Limited pharmacy in Borgarnes. Last stop before Reykjavík.",
+        what:"Borgarnes Health Centre has a limited pharmacy — basic medications only. If you need full pharmacy stock, wait for Reykjavík (30 min further south) where multiple pharmacies are available including Lyfja and Lyf og heilsa. For emergencies: Landspítali University Hospital is Reykjavík's main A&E.",
+        fact:"Borgarnes sits at the mouth of Borgarfjörður — the saga country of Egil Skallagrímsson, one of Iceland's most famous Viking poets and warriors.",
+        worth:"Only if urgently needed. Reykjavík has far better-stocked options 30 minutes away."
+      },
+      {
+        name:"⛽ Orkan/N1 Borgarnes — FUEL CHECKPOINT",
+        tags:["Fuel Stop","Grocery"],
+        priority:"MUST",
+        time:"20–30 min",
+        lat:64.5393,lng:-21.9197,
+        logistics:true,
+        fuelAlert:"⛽ Fill up in Borgarnes — Orkan is cheapest here. Last affordable fuel before Reykjavík.",
+        what:"Orkan Borgarnes is consistently one of the cheaper stations in West Iceland. There's also a Nettó and a Krónan in Borgarnes for last-minute grocery restocking before Reykjavík. If you want a meal break, Borgarnes has a decent N1 diner and the Settlement Center restaurant (good Icelandic sagas exhibit + food).",
+        fact:"Borgarnes sits at the gateway to the Snæfellsnes Peninsula and West Iceland — it's a major crossroads where many Ring Road travelers stop. The Settlement Center museum here is excellent if you have an hour.",
+        worth:"Practical stop. Top up fuel and grab any last supplies before arriving in Reykjavík."
+      ,
+        crowd:2
+      },
+      {name:"Hvammsvik Hot Springs",tags:["Hot Spring","Spa"],priority:"MUST",time:"1.5–2 hours",lat:64.373568,lng:-21.564330,what:"Eight natural hot pools of varying temperatures arranged along a dramatic fjord shoreline, with views of the Hvalfjörður fjord and mountains. The wildest and most scenically situated hot springs on the Ring Road. Tidal variations affect the lower pools.",fact:"The name Hvalfjörður means 'Whale Fjord' — in WWII this was used as a secret Allied convoy base and over 100 warships sheltered here. A small memorial marks the WWII history.",worth:"One of the most scenic hot spring settings in Iceland. Perfect penultimate day relaxation before Reykjavík. Book ahead in summer.",
+        crowd:3
+      },
+      {name:"Thingholt by Center Hotels (STAY)",tags:["Town","Landmark"],priority:"MUST",time:"Overnight",lat:64.146329,lng:-21.934577,what:"You've made it to Reykjavík for your last two nights! Thingholt is one of Reykjavík's trendiest neighborhoods — walkable to the city center, Rainbow Street, and Hallgrímskirkja. Dinner at Snaps Bistro Bar (French-Nordic) or Sægreifinn (The Sea Baron) for lobster soup.",fact:"Reykjavík means 'Smoky Bay' — named by the first settler Ingólfr Arnarson who saw steam from hot springs when he arrived by longship in 874 AD.",worth:"You've earned Reykjavík. Explore the neighborhood on foot tonight — the energy of the city after 8 days on the Ring Road is a delightful contrast.",
+        crowd:3
+      }
+    ]
+  },
+  {
+    day:9, title:"Reykjavík & Farewell",
+    theme:"The world's northernmost capital — art, lava, chocolate, and departure.",
+    mapsUrl:"https://www.google.com/maps/dir/?api=1&origin=63.890611,-22.268919&destination=64.157244,-21.940914&waypoints=64.146022,-21.932550|64.142023,-21.926549&travelmode=driving",
+    stops:[
+      {name:"Geldingadalir Volcano (OPT)",tags:["Volcano"],priority:"SKIP",time:"3–4 hours",lat:63.890611,lng:-22.268919,what:"The Reykjanes volcanic system that erupted dramatically 2021–2025 — lava is cooling but the landscape is extraordinary. A 45-min hike leads to still-steaming lava fields and dramatic new land. Check current activity status at vedur.is before going.",fact:"The Reykjanes eruptions have added new land to Iceland visible from Reykjavík. The eruptions are part of a volcanic rifting episode expected to continue for decades or centuries.",worth:"Skip unless you have a full morning and the area is open. Tiring on a departure day — check vedur.is for status.",
+        crowd:3
+      },
+      {
+        name:"💊 Lyfja Laugavegur — 24hr Pharmacy, Reykjavík",
+        tags:["Pharmacy"],
+        priority:"REC",
+        time:"10–20 min if needed",
+        lat:64.1466,lng:-21.9217,
+        logistics:true,
+        crowd:2,
+        fuelAlert:"💊 Full-service pharmacy in the city center. Extended hours.",
+        what:"Lyfja, Laugavegur 16, Reykjavík. Hours: Mon–Fri 9:00–18:00, Sat 11:00–16:00. Also Reykjavíkur Apótek at Seljavegur 2 (Mon–Fri 9:00–18:30, Sat 10:00–16:00). Largest selection in Iceland. If you've been putting off getting anything for 9 days, now is the time. Airport pharmacy at Keflavík is also stocked but expensive.",
+        fact:"Iceland's 'Blue Lagoon' face cream (silica mud) and 'Pure Iceland' skincare products are sold at Reykjavík pharmacies — good gift options that are actually made from geothermal materials.",
+        worth:"Stop if you need anything. The Laugavegur location is steps from Rainbow Street — easy to combine with gift shopping."
+      },
+      {name:"Skólavörðustígur (Rainbow Street)",tags:["Landmark","Town"],priority:"MUST",time:"30–45 min",lat:64.146022,lng:-21.932550,what:"Reykjavík's most charming street — a colorful pedestrian lane of galleries, boutiques, and cafes leading directly up to Hallgrímskirkja. The rainbow paint runs the length of the cobblestone street. Browse local crafts, woolen sweaters, and lava jewelry. Stop at Skál! for excellent coffee.",fact:"The rainbow was painted in 2019 for Reykjavík's Pride festival and proved so popular the city made it permanent. The Icelandic wool sweater (lopapeysa) shops here are the best in Iceland.",worth:"Perfect final morning — browse for gifts, have coffee, and photograph the street with the church at the top.",
+        crowd:4
+      },
+      {name:"Hallgrímskirkja",tags:["Church","Landmark"],priority:"MUST",time:"30–45 min",lat:64.142023,lng:-21.926549,what:"Iceland's most iconic building — a 74.5m tall concrete church with a distinctive exterior of rising columns inspired by Svartifoss's basalt formations (which you've now seen in person). Take the elevator to the tower for 360° views over Reykjavík, the harbor, and distant mountains. Inside, the 5,275-pipe Klais organ is monumental.",fact:"Construction took 41 years (1945–1986). The architect Guðjón Samúelsson designed it to look like a basalt column formation — the same geology you encountered at Reynisfjara, Svartifoss, Stuðlagil, and Litlanesfoss. Hallgrímskirkja is the perfect last stop: the architecture brings the whole journey full circle.",worth:"Unmissable finale. Pay the small tower fee for the views — seeing the whole city from above is the perfect way to close the Iceland chapter.",
+        crowd:5
+      },
+      {name:"Omnom Chocolate Ice Cream Shop",tags:["Food & Drink"],priority:"MUST",time:"20–30 min",lat:64.157244,lng:-21.940914,what:"Reykjavík's celebrated bean-to-bar chocolate maker. Single-origin Icelandic chocolate bars, ice cream made with Icelandic dairy and their own chocolate, and hot chocolate that will ruin all other hot chocolates forever. The factory is nearby — tours available if pre-booked.",fact:"Omnom ('to eat' in Icelandic) sources cacao directly from farms in Tanzania, Madagascar, and Nicaragua. Their sea-salt milk chocolate bar has won multiple international awards.",worth:"Perfect last stop. Stock up on chocolate bars as gifts — they're the best souvenir from Iceland and carry perfectly in hand luggage.",
+        crowd:3
+      },
+      {
+        name:"🍽 Reykjavík Dinner Recommendations",
+        tags:["Restaurant"],
+        priority:"REC",
+        time:"60–90 min",
+        lat:64.1466,lng:-21.9326,
+        logistics:true,
+        fuelAlert:"🍽 Last night in Iceland — make it count.",
+        what:"Best dinner options near Thingholt: <strong>Sægreifinn (Sea Baron)</strong> — harbor shack, lobster soup for 1,700 ISK, legendary. <strong>Snaps Bistro</strong> — French-Nordic, excellent lamb and fish. <strong>Messinn</strong> — best skillet fish in Reykjavík. <strong>Matur og Drykkur</strong> — traditional Icelandic recipes, elevated. Book ahead for all except Sea Baron (queue). Budget option: Bæjarins Beztu hot dog stand near the harbor — Obama ate here.",
+        fact:"Reykjavík has more restaurants per capita than any other Nordic capital. The food scene punches spectacularly above the city's size — several world-class establishments in a city of 130,000.",
+        worth:"Your last night in Iceland — splurge on a proper Icelandic dinner. The lamb and langoustine are extraordinary. Sægreifinn's lobster soup is unmissable at any budget level."
+      ,
+        crowd:3
+      }
+    ]
+  }
+];
+ 
+// ── TAG CLASS HELPER ──────────────────────────────────────────────────────────
+function tagClass(t){return'tag-'+t.replace(/\s+&\s+/,'').replace(/[\s&+]/g,'');}
+ 
+// ── MAPS URL FOR SINGLE STOP ──────────────────────────────────────────────────
+function stopMapsUrl(stop){
+  return`https://www.google.com/maps/dir/?api=1&destination=${stop.lat},${stop.lng}&travelmode=driving`;
+}
+ 
+// ── CROWD HELPERS ─────────────────────────────────────────────────────────────
+function buildCrowdDots(level){
+  const colors=['','#22c55e','#84cc16','#eab308','#f97316','#ef4444'];
+  let html='<div class="crowd-dots">';
+  for(let i=1;i<=5;i++){
+    html+=`<span class="crowd-dot${i<=level?' on-'+level:''}" style="${i<=level?'background:'+colors[level]:''}"></span>`;
+  }
+  return html+'</div>';
+}
+function crowdText(level){
+  return['','Very quiet — often just you','Light — easy to find space','Moderate — busy but manageable','Busy — tour buses present','Very crowded — go early or late'][level]||'';
+}
+ 
+// ── BUILD UI ──────────────────────────────────────────────────────────────────
+function buildItinerary(){
+  const container=document.getElementById('itinerary');
+  DAYS.forEach(day=>{
+    const sec=document.createElement('div');
+    sec.className='day-section';
+    sec.id=`day${day.day}`;
+ 
+    // Header
+    let btns=`<a class="day-maps-btn" href="${day.mapsUrl}" target="_blank" rel="noopener">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+      Drive Day ${day.day}
+    </a>`;
+    if(day.mapsUrl2) btns+=`<a class="day-maps-btn day-maps-btn2" href="${day.mapsUrl2}" target="_blank" rel="noopener">Part 2</a>`;
+ 
+    sec.innerHTML=`
+    <div class="day-header">
+      <div class="day-num-big">${String(day.day).padStart(2,'0')}</div>
+      <div class="day-info-block">
+        <div class="day-label-sm">Day ${day.day}</div>
+        <div class="day-title-lg">${day.title}</div>
+        <div class="day-theme">${day.theme}</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0;align-items:center">${btns}</div>
+    </div>
+    <div class="stops-list" id="stops-day${day.day}"></div>`;
+ 
+    container.appendChild(sec);
+ 
+    const stopsList=document.getElementById(`stops-day${day.day}`);
+    day.stops.forEach((stop,idx)=>{
+      const div=document.createElement('div');
+      const isLogistics=stop.logistics||false;
+      const isCritical=stop.critical||false;
+      const isFreeSpring=stop.freespring||false;
+      div.className='stop'+(isLogistics?' logistics':'')+(isCritical?' fuel-critical':'')+(isFreeSpring?' freespring':'');
+      div.dataset.priority=stop.priority;
+ 
+      const tags=stop.tags.map(t=>`<span class="tag ${tagClass(t)}">${t}</span>`).join('');
+      const priBadge=`<span class="pri-badge pri-${stop.priority}">${stop.priority==='MUST'?'🔴 Must See':stop.priority==='REC'?'🟡 Recommended':'🟢 Skip if Tired'}</span>`;
+      const priText=stop.priority==='MUST'?'Non-negotiable — do not skip.':stop.priority==='REC'?'Worth it if energy allows.':'Nice bonus — cut if behind schedule.';
+ 
+      div.innerHTML=`
+      <div class="stop-header" role="button" tabindex="0" aria-expanded="false" onclick="this.closest('.stop').classList.toggle('open'); this.setAttribute('aria-expanded', this.closest('.stop').classList.contains('open'))" onkeydown="if(event.key==='Enter'||event.key===' ') { event.preventDefault(); this.click(); }">
+        <div class="stop-num">${String(idx+1).padStart(2,'0')}</div>
+        <div class="stop-main">
+          <div class="stop-name">${stop.name}</div>
+          <div class="stop-meta">
+            ${tags}
+            <span class="time-pill"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${stop.time}</span>
+          </div>
+          ${stop.crowd?`<div class="crowd-meter">${buildCrowdDots(stop.crowd)}<span class="crowd-label">Crowd</span><span class="crowd-text">${crowdText(stop.crowd)}</span></div>`:''}
+        </div>
+        <div class="priority">
+          ${priBadge}
+          <a class="maps-icon-btn" href="${stopMapsUrl(stop)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Maps
+          </a>
+        </div>
+        <span class="chevron">▾</span>
+      </div>
+      <div class="stop-body">
+        ${stop.fuelAlert?`<div class="fuel-alert">${stop.fuelAlert}</div>`:''}
+        <div class="info-grid">
+          <div class="info-block what full">
+            <div class="info-label">📍 What to Do</div>
+            <div class="info-text">${stop.what}</div>
+          </div>
+          <div class="info-block fact">
+            <div class="info-label">💡 Interesting Fact</div>
+            <div class="info-text">${stop.fact}</div>
+          </div>
+          <div class="info-block worth">
+            <div class="info-label">✅ Worth It?</div>
+            <div class="info-text">${stop.worth}</div>
+          </div>
+        </div>
+        <div class="stop-actions">
+          <a class="maps-btn" href="${stopMapsUrl(stop)}" target="_blank" rel="noopener">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            Open in Google Maps
+          </a>
+          <span class="pri-badge pri-${stop.priority} pri-full">${stop.priority==='MUST'?'🔴':stop.priority==='REC'?'🟡':'🟢'} ${priText}</span>
+        </div>
+      </div>`;
+      stopsList.appendChild(div);
+    });
+  });
+}
+ 
+// ── FILTER ────────────────────────────────────────────────────────────────────
+function filterStops(mode,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>{
+    b.classList.remove('active','active-rec','active-all');
+  });
+  if(mode==='all') btn.classList.add('active-all');
+  else if(mode==='SKIP') btn.classList.add('active');
+  else btn.classList.add('active-rec');
+ 
+  document.querySelectorAll('.stop').forEach(s=>{
+    const p=s.dataset.priority;
+    const isLog=s.classList.contains('logistics');
+    if(mode==='all') s.classList.remove('hidden');
+    else if(mode==='MUST') s.classList.toggle('hidden', p!=='MUST' && !isLog);
+    else if(mode==='MUSTREC') s.classList.toggle('hidden', p==='MUST'||p==='REC'||isLog?false:true);
+    else if(mode==='SKIP') s.classList.toggle('hidden', p!=='SKIP');
+    else if(mode==='LOGISTICS') s.classList.toggle('hidden', !isLog);
+    else if(mode==='SPRING') s.classList.toggle('hidden', !s.classList.contains('freespring'));
+  });
+}
+ 
+// ── ACTIVE DAY NAV ────────────────────────────────────────────────────────────
+const observerOptions = { root: null, rootMargin: '-120px 0px -60% 0px', threshold: 0 };
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const activeId = entry.target.id;
+      document.querySelectorAll('.day-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('href') === '#' + activeId);
+      });
+    }
+  });
+}, observerOptions);
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+buildItinerary();
+document.querySelectorAll('.day-section').forEach(sec => navObserver.observe(sec));
+</script>
+</body>
+</html>
